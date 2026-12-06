@@ -23,11 +23,11 @@
 | # | 做什么 | 具体位置 | 回复给 Claude |
 |---|---|---|---|
 | B1 | 准备 GitHub 账号，开启两步验证，保存恢复码 | github.com → Settings → Password and authentication | 用户名或组织名 |
-| B2 | 新建**私有**仓库 `invar-lab-site`，不要勾选自动生成 README | github.com → New repository | 仓库地址 |
+| B2 | 新建仓库 `invar-lab-site`，不要勾选自动生成 README。已完成：`yudabitrends/invar-lab-site`，公开 | github.com → New repository | 仓库地址 |
 | B3 | 注册 Cloudflare 账号，开启两步验证 | dash.cloudflare.com | 已完成 |
 | B4 | 注册腾讯云账号并完成实名认证，开启两步验证 | cloud.tencent.com | 已完成 |
 
-仓库先保持私有。确认公开材料、许可和素材版权之后，再决定是否公开。
+站长 2026-12-07 决定仓库公开。原因：GitHub 免费账号只能在公开仓库里使用 `production` 环境（E3 到 E5）。若以后改回私有，先看 `KNOWN_ISSUES.md` 第 13 项。
 
 ## C. 域名（费用：未确认，`.com` 首年和续费价格以注册商报价为准）
 
@@ -61,7 +61,7 @@ D1 如果找不到 Direct Upload 入口，先停下告诉 Claude。D4 没有备�
 
 | # | 做什么 | 具体位置 | 回复给 Claude |
 |---|---|---|---|
-| E1 | 确认可以把代码推送到 B2 的私有仓库 | — | 同意推送 |
+| E1 | 确认可以把代码推送到 B2 的仓库。已完成 | — | 同意推送 |
 | E2 | 推送后查看 CI 是否通过 | 仓库 → Actions → CI | 通过或失败 |
 | E3 | 新建环境 `production`，加上审批人（你自己），限制只允许 `main` | 仓库 → Settings → Environments | 已建立 |
 | E4 | 在 `production` 环境里添加 3 个 Secret：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`EDGEONE_API_TOKEN` | 同上 → Environment secrets | 已添加 |

@@ -30,8 +30,8 @@ QA_BASE_URL=https://www.invarlab.com npx playwright test
 
 - 日期：2026-12-07（本地时间，UTC+8）
 - 环境：Windows 11，Git Bash；Hugo 0.171.1，Node.js 26.14.0，Python 3.12.15，Playwright 1.65.2（Chromium），axe-core/playwright 4.14.1
-- 代码状态：尚未提交，`release.json` 中 `commit` 为 `uncommitted`
-- 产物：50 个文件，314,774 字节，目录哈希 `7c100309b620331a27d363d29dee03c2e8f48d33018783736f742cfcde3ba071`
+- 代码状态：第 1 到 12 项在提交前测得，当时 `release.json` 中 `commit` 为 `uncommitted`，产物 50 个文件，314,774 字节，目录哈希 `7c100309b620331a27d363d29dee03c2e8f48d33018783736f742cfcde3ba071`
+- 提交 `539f57b` 之后重新构建：50 个文件，314,828 字节，目录哈希 `702e9b1b301b1ee0ee4f2a8b5fee6e7c3ad8c57fc04e9f63087cedeb89ee69be`。差别只在 `release.json` 里写入了提交号
 
 | # | 项目 | 命令或方法 | 预期 | 实测 | 状态 |
 |---|---|---|---|---|---|
@@ -47,8 +47,8 @@ QA_BASE_URL=https://www.invarlab.com npx playwright test
 | 10 | 数据合规拦截 | 临时加入一条公开的 `under_review` 论文后构建 | 构建失败 | 构建失败并指出该记录。已恢复原文件 | PASS |
 | 11 | 浏览器测试全套 | `npx playwright test` | 全部通过 | 244 项中 241 项通过，3 项按设计跳过 | PASS |
 | 12 | 测试有效性抽查 | 向首页注入外部图片、低对比度文字、无 alt 图片后运行 | 测试失败 | 两项测试失败并准确指出三处问题。已恢复 | PASS |
-| 13 | 全新 Git 检出后构建 | 在另一目录 `git clone` 后构建 | 返回 0 | 尚未提交，无法克隆。第 8 项用复制源文件的方式代替 | NOT RUN |
-| 14 | GitHub Actions 上的 CI | 推送后看 `CI` 工作流 | 通过 | 仓库尚未推送。工作流文件已通过 YAML 解析 | NOT RUN |
+| 13 | 全新 Git 检出后构建 | 从 GitHub `git clone` 到临时目录后运行 `bash scripts/build.sh` | 返回 0 | 提交 `539f57b`，返回 0。目录哈希 `702e9b1b…`，与本地工作区的构建相同 | PASS |
+| 14 | GitHub Actions 上的 CI | 推送后看 `CI` 工作流 | 通过 | 提交 `539f57b` 的第 1 次运行结论为 success，12 个步骤全部成功，含单元测试、构建与静态检查、浏览器测试。结果取自 GitHub 公开接口，没有读取日志，所以这里不记录 CI 上的测试条数。https://github.com/yudabitrends/invar-lab-site/actions/runs/47706836219 | PASS |
 | 15 | 生产发布工作流 | 手动触发 `Deploy (production)` | 两个平台上传成功 | 没有账号、项目和密钥 | BLOCKED |
 
 第 11 项跳过的 3 项：桌面项目跳过“移动端菜单键盘操作”；移动项目跳过“跳转链接焦点顺序”和“桌面导航可见”。它们各自只适用于一种视口。

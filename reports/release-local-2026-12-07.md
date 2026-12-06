@@ -62,3 +62,16 @@
 | `site.Sites` 在 Hugo 0.171 中已移除 | 构建报错 | 改用 `hugo.Sites` |
 | `@import url(...)` 被依赖检查重复报告两次 | 单元测试 | 修正正则匹配的去重 |
 | 桌面端首页的装饰线条压住 wordmark 的 Lab | 截图目检。自动测试查不出 | 缩小装饰并只在不会重叠的宽屏显示 |
+
+## 同日后续
+
+以上是提交前的本地验收记录，保持原样。之后发生的事：
+
+| 项目 | 结果 |
+|---|---|
+| 提交 | `539f57b`，作者邮箱为 GitHub 的 noreply 地址 |
+| 推送 | 已推送到 `yudabitrends/invar-lab-site` 的 `main`。仓库公开，由站长决定 |
+| 提交后的产物 | 50 个文件，314,828 字节，目录哈希 `702e9b1b301b1ee0ee4f2a8b5fee6e7c3ad8c57fc04e9f63087cedeb89ee69be` |
+| 全新 `git clone` 后构建 | PASS。从 GitHub 克隆后构建返回 0，目录哈希同上 |
+| GitHub Actions CI | PASS。第 1 次运行结论为 success，12 个步骤全部成功。https://github.com/yudabitrends/invar-lab-site/actions/runs/47706836219 |
+| 生产发布 | 仍未进行 |
