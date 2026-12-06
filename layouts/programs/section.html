@@ -1,0 +1,34 @@
+{{ define "main" }}
+<article class="container narrow page">
+  {{ partial "page-header.html" . }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  <p class="note">{{ T "programs_note" }} {{ T "status_note" }}</p>
+
+  <ul class="program-list">
+    {{- range hugo.Data.programs }}
+    {{- $p := false }}
+    {{- if .has_page }}{{ $p = site.GetPage (printf "/programs/%s" .id) }}{{ end }}
+    <li class="program" id="{{ .id }}">
+      <header class="focus-header">
+        <h2>{{ with $p }}<a href="{{ .RelPermalink }}">{{ end }}{{ partial "l.html" (dict "o" . "k" "title") }}{{ with $p }}</a>{{ end }}</h2>
+        {{ partial "status.html" .status }}
+      </header>
+      <p>{{ partial "l.html" (dict "o" . "k" "summary") }}</p>
+      {{- with partial "l.html" (dict "o" . "k" "questions") }}
+      <h3 class="minor">{{ T "open_questions" }}</h3>
+      <ul>
+        {{- range . }}
+        <li>{{ . }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+      {{- with $p }}
+      <p class="more"><a href="{{ .RelPermalink }}">{{ T "program_details" }} <span aria-hidden="true">→</span></a></p>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</article>
+{{ end }}

@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article class="container narrow page">
+  {{ partial "page-header.html" . }}
+  {{- with .Content }}
+  <div class="prose">{{ . }}</div>
+  {{- end }}
+  {{- with .RegularPages.ByDate.Reverse }}
+  <ul class="news-list">
+    {{- range . }}
+    <li>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="empty-state">{{ T "news_empty" }}</p>
+  {{- end }}
+</article>
+{{ end }}

@@ -1,0 +1,10 @@
+{{- /* Production builds are indexable; every other environment is closed to crawlers. */ -}}
+User-agent: *
+{{- if eq hugo.Environment "production" }}
+Allow: /
+Disallow: /404.html
+
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{- else }}
+Disallow: /
+{{- end }}

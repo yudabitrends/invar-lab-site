@@ -1,0 +1,18 @@
+{{- /* Renders confirmed public contact channels from data/lab.yaml.
+       When none is confirmed, shows a short neutral note — never a fake address. */ -}}
+{{- $lab := hugo.Data.lab -}}
+{{- if or $lab.contact_email $lab.github_org $lab.founder_profile_url }}
+<dl class="fact-list contact-list">
+  {{- with $lab.contact_email }}
+  <div><dt>{{ T "contact_email" }}</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd></div>
+  {{- end }}
+  {{- with $lab.github_org }}
+  <div><dt>{{ T "contact_github" }}</dt><dd><a href="https://github.com/{{ . }}" rel="noopener">github.com/{{ . }}</a></dd></div>
+  {{- end }}
+  {{- with $lab.founder_profile_url }}
+  <div><dt>{{ T "contact_founder_page" }}</dt><dd><a href="{{ . }}" rel="noopener">{{ . }}</a></dd></div>
+  {{- end }}
+</dl>
+{{- else }}
+<p class="empty-state">{{ T "contact_pending" }}</p>
+{{- end }}

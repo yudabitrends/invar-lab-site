@@ -1,0 +1,97 @@
+# UI strings — 简体中文
+skip_to_content: 跳到主要内容
+primary_nav: 主导航
+footer_nav: 页脚导航
+menu: 菜单
+home: 首页
+switch_language: English
+switch_language_label: Switch to English
+theme_toggle: 切换明暗主题
+theme_light: 浅色
+theme_dark: 深色
+
+status_label: 状态
+status_active: 进行中
+status_exploratory: 探索中
+status_proposed: 拟开展
+status_archived: 已归档
+status_note: 进行中：正在开展的工作。探索中：调研与早期问题表述。拟开展：计划开启的方向，不代表已有成果。
+
+home_mission: 使命
+home_foundations: 理论支柱
+home_directions: 理论在哪里接受检验
+home_directions_lead: 以下为候选方向，每个方向都表述为一个数学问题和一项可检验的科学任务。它们说明的是研究意图，不是已有成果。
+home_focus: 当前重点
+home_all_programs: 全部研究计划
+home_research_link: 研究概览
+home_news: 动态
+home_all_news: 全部动态
+home_join_title: 与我们合作
+home_join_text: 欢迎在理论、证明、实验、开源软件与科学写作方面开展合作。
+home_join_cta: 了解参与方式
+
+foundations_title: 方法论基础
+also_draws_on: 团队同时吸收
+questions_title: 基本科学问题
+questions_lead: 五个问题贯穿我们的工作。我们把它们当作需要逐案精确化的开放问题，而不是已经解决的结论。
+directions_title: 跨领域方向
+math_question: 数学问题
+testable_task: 可检验的任务
+topics: 主题
+
+programs_note: 研究计划是长期的研究主线，不是部门。每项计划都带有状态，我们会定期复核并更新。
+open_questions: 开放问题
+related_publications: 相关论文
+related_publications_empty: 该计划暂无已公开的相关论文。
+public_links: 公开链接
+last_reviewed: 最近复核
+program_details: 计划详情
+back_to_programs: 全部研究计划
+
+people_founder: 创始人
+people_members: 成员
+people_collaborators: 合作者
+people_alumni: 往届成员
+people_note: 成员与合作者只有在本人同意且信息经过核实之后才会列出。
+role_founder: 创始人
+homepage: 个人主页
+research_interests: 研究兴趣
+
+pub_empty: 经过核实的论文记录正在整理，审核后将在此列出。
+pub_founder_prior: 创始人既往研究
+pub_founder_prior_note: 发表于 INVAR Lab 成立之前或之外，列出仅供参考，不属于 INVAR Lab 成果。
+pub_lab_related: INVAR Lab 研究
+pub_status_published: 已发表
+pub_status_accepted: 已接收
+pub_status_preprint: 预印本
+pub_status_working_paper: 工作论文
+pub_status_technical_report: 技术报告
+pub_link_doi: DOI
+pub_link_preprint: 预印本
+pub_link_code: 代码
+
+projects_empty: 暂无公开发布的项目。
+resources_empty: 暂无公开发布的资源。
+news_empty: 暂无公告。
+license: 许可
+version: 版本
+updated: 更新
+
+contact_pending: 公开联系方式确认后将在此公布。
+contact_email: 邮箱
+contact_github: GitHub
+contact_founder_page: 创始人主页
+contact_no_form: 本站没有联系表单，也不收集个人数据。
+
+facts_title: 基本信息
+fact_type: 性质
+fact_founder: 创始人
+fact_established: 创立日期
+identity_title: 组织身份说明
+
+footer_china_access: 中国大陆访问入口
+not_found_title: 页面不存在
+not_found_text: 你访问的页面不存在或已移动。
+not_found_home: 首页
+not_found_research: 研究
+not_found_other: English home

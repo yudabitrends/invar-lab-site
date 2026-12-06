@@ -1,0 +1,18 @@
+{{- /* One publication record from data/publications.yaml.
+       Venue is shown only for published/accepted work. */ -}}
+<li class="publication" id="{{ .id }}">
+  <p class="pub-title">{{ .title }}</p>
+  <p class="pub-authors">{{ delimit .authors ", " }}</p>
+  <p class="pub-meta">
+    {{- if and .venue (in (slice "published" "accepted") .status) }}<span class="pub-venue">{{ .venue }}</span>, {{ end -}}
+    <span class="pub-year">{{ .year }}</span>
+    <span class="status status-pub">{{ T (printf "pub_status_%s" .status) }}</span>
+  </p>
+  {{- if or .doi .preprint_url .code_url }}
+  <ul class="pub-links">
+    {{- with .doi }}<li><a href="https://doi.org/{{ . }}" rel="noopener">{{ T "pub_link_doi" }}</a></li>{{ end }}
+    {{- with .preprint_url }}<li><a href="{{ . }}" rel="noopener">{{ T "pub_link_preprint" }}</a></li>{{ end }}
+    {{- with .code_url }}<li><a href="{{ . }}" rel="noopener">{{ T "pub_link_code" }}</a></li>{{ end }}
+  </ul>
+  {{- end }}
+</li>

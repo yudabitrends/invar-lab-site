@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{- $r := hugo.Data.research -}}
+<article class="container page">
+  <div class="narrow">
+    {{ partial "page-header.html" . }}
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="foundations-h">
+    <h2 id="foundations-h">{{ T "foundations_title" }}</h2>
+    <ul class="card-grid cols-3">
+      {{- range $r.foundations }}
+      <li class="card" id="{{ .id }}">
+        <h3>{{ partial "l.html" (dict "o" . "k" "title") }}</h3>
+        <p>{{ partial "l.html" (dict "o" . "k" "summary") }}</p>
+        <ul class="tag-list" aria-label="{{ T "topics" }}">
+          {{- range (partial "l.html" (dict "o" . "k" "topics")) }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+      </li>
+      {{- end }}
+    </ul>
+    <p class="note">{{ T "also_draws_on" }}{{ if eq site.Language.Lang "zh" }}：{{ delimit (partial "l.html" (dict "o" $r "k" "also_draws_on")) "、" }}。{{ else }}: {{ delimit (partial "l.html" (dict "o" $r "k" "also_draws_on")) ", " | lower }}.{{ end }}</p>
+  </section>
+
+  <section class="block" aria-labelledby="questions-h">
+    <h2 id="questions-h">{{ T "questions_title" }}</h2>
+    <p class="section-lead">{{ T "questions_lead" }}</p>
+    <dl class="question-list">
+      {{- range $r.questions }}
+      <div id="{{ .id }}">
+        <dt>{{ partial "l.html" (dict "o" . "k" "title") }}</dt>
+        <dd>{{ partial "l.html" (dict "o" . "k" "definition") }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+  </section>
+
+  <section class="block" aria-labelledby="directions-h">
+    <h2 id="directions-h">{{ T "directions_title" }}</h2>
+    <p class="section-lead">{{ T "home_directions_lead" }}</p>
+    <ul class="card-grid cols-2">
+      {{- range $r.directions }}
+      <li class="card" id="{{ .id }}">
+        <h3>{{ partial "l.html" (dict "o" . "k" "title") }}</h3>
+        <dl class="pair">
+          <div><dt>{{ T "math_question" }}</dt><dd>{{ partial "l.html" (dict "o" . "k" "math") }}</dd></div>
+          <div><dt>{{ T "testable_task" }}</dt><dd>{{ partial "l.html" (dict "o" . "k" "task") }}</dd></div>
+        </dl>
+      </li>
+      {{- end }}
+    </ul>
+    {{- with site.GetPage "/programs" }}
+    <p class="more"><a href="{{ .RelPermalink }}">{{ T "home_all_programs" }} <span aria-hidden="true">→</span></a></p>
+    {{- end }}
+  </section>
+</article>
+{{ end }}

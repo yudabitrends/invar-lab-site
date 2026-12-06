@@ -1,0 +1,6 @@
+{{- /* Localised field lookup.
+       partial "l.html" (dict "o" $obj "k" "title") returns $obj.title_<lang>,
+       falling back to $obj.title_en. */ -}}
+{{- $v := index .o (printf "%s_%s" .k site.Language.Lang) -}}
+{{- if not $v }}{{ $v = index .o (printf "%s_en" .k) }}{{ end -}}
+{{- return $v -}}

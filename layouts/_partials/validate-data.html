@@ -1,0 +1,73 @@
+{{- /* Data governance gate. Called once per build from baseof.html (cached).
+       Any violation raises errorf, which fails the build.
+       See docs/CONTENT_GUIDE.md for the rules. */ -}}
+{{- $programStatuses := slice "active" "exploratory" "proposed" "archived" -}}
+{{- $pubStatuses := slice "published" "accepted" "preprint" "working_paper" "technical_report" "under_review" -}}
+{{- $attributions := slice "founder_prior_work" "lab_related_work" -}}
+{{- $roles := slice "founder" "member" "collaborator" "alumni" -}}
+
+{{- $pubIds := slice -}}
+{{- range $i, $p := (hugo.Data.publications | default slice) -}}
+  {{- if not $p.id }}{{ errorf "data/publications.yaml: record #%d has no id" $i }}{{ end -}}
+  {{- if in $pubIds $p.id }}{{ errorf "data/publications.yaml: duplicate id %q" $p.id }}{{ end -}}
+  {{- $pubIds = $pubIds | append $p.id -}}
+  {{- if not (in $pubStatuses $p.status) }}{{ errorf "data/publications.yaml: %q has invalid status %q" $p.id $p.status }}{{ end -}}
+  {{- if not (in $attributions $p.attribution) }}{{ errorf "data/publications.yaml: %q has invalid attribution %q" $p.id $p.attribution }}{{ end -}}
+  {{- if and $p.public (eq $p.status "under_review") }}{{ errorf "data/publications.yaml: %q is under_review and must not be public" $p.id }}{{ end -}}
+  {{- if $p.public -}}
+    {{- if not $p.title }}{{ errorf "data/publications.yaml: %q is public but has no title" $p.id }}{{ end -}}
+    {{- if not $p.authors }}{{ errorf "data/publications.yaml: %q is public but has no authors" $p.id }}{{ end -}}
+    {{- if not $p.year }}{{ errorf "data/publications.yaml: %q is public but has no year" $p.id }}{{ end -}}
+    {{- if and (in (slice "published" "accepted") $p.status) (not $p.venue) }}{{ errorf "data/publications.yaml: %q is %s but has no venue" $p.id $p.status }}{{ end -}}
+    {{- if and (eq $p.status "published") (not (or $p.doi $p.preprint_url)) }}{{ errorf "data/publications.yaml: %q is published but has neither doi nor a public URL to verify it" $p.id }}{{ end -}}
+    {{- if and (eq $p.status "preprint") (not $p.preprint_url) }}{{ errorf "data/publications.yaml: %q is a preprint but has no preprint_url" $p.id }}{{ end -}}
+    {{- with $p.doi }}{{ if strings.HasPrefix . "http" }}{{ errorf "data/publications.yaml: %q doi must not include the https://doi.org/ prefix" $p.id }}{{ end }}{{ end -}}
+    {{- range (slice $p.preprint_url $p.code_url) }}{{ with . }}{{ if not (strings.HasPrefix . "https://") }}{{ errorf "data/publications.yaml: %q has a non-https link %q" $p.id . }}{{ end }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $progIds := slice -}}
+{{- range $i, $p := (hugo.Data.programs | default slice) -}}
+  {{- if not $p.id }}{{ errorf "data/programs.yaml: record #%d has no id" $i }}{{ end -}}
+  {{- if in $progIds $p.id }}{{ errorf "data/programs.yaml: duplicate id %q" $p.id }}{{ end -}}
+  {{- $progIds = $progIds | append $p.id -}}
+  {{- if not (in $programStatuses $p.status) }}{{ errorf "data/programs.yaml: %q has invalid status %q" $p.id $p.status }}{{ end -}}
+  {{- if not (and $p.title_en $p.summary_en) }}{{ errorf "data/programs.yaml: %q needs title_en and summary_en" $p.id }}{{ end -}}
+  {{- if not $p.last_reviewed }}{{ errorf "data/programs.yaml: %q needs last_reviewed" $p.id }}{{ end -}}
+  {{- range ($p.related_publication_ids | default slice) }}{{ if not (in $pubIds .) }}{{ errorf "data/programs.yaml: %q references unknown publication id %q" $p.id . }}{{ end }}{{ end -}}
+  {{- range ($p.public_links | default slice) }}{{ if not (and .label .url (strings.HasPrefix .url "https://")) }}{{ errorf "data/programs.yaml: %q has a public link without label or https url" $p.id }}{{ end }}{{ end -}}
+  {{- if $p.has_page -}}
+    {{- range hugo.Sites }}{{ if not (.GetPage (printf "/programs/%s" $p.id)) }}{{ errorf "data/programs.yaml: %q has_page is true but content/%s/programs/%s.md is missing" $p.id .Language.Lang $p.id }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $peopleIds := slice -}}
+{{- range $i, $p := (hugo.Data.people | default slice) -}}
+  {{- if not $p.id }}{{ errorf "data/people.yaml: record #%d has no id" $i }}{{ end -}}
+  {{- if in $peopleIds $p.id }}{{ errorf "data/people.yaml: duplicate id %q" $p.id }}{{ end -}}
+  {{- $peopleIds = $peopleIds | append $p.id -}}
+  {{- if not (in $roles $p.role) }}{{ errorf "data/people.yaml: %q has invalid role %q" $p.id $p.role }}{{ end -}}
+  {{- if $p.public -}}
+    {{- if not $p.name }}{{ errorf "data/people.yaml: %q is public but has no name" $p.id }}{{ end -}}
+    {{- if not $p.updated }}{{ errorf "data/people.yaml: %q is public but has no review date (updated)" $p.id }}{{ end -}}
+    {{- with $p.photo }}{{ if not (strings.HasPrefix . "/img/people/") }}{{ errorf "data/people.yaml: %q photo must be a site path under /img/people/" $p.id }}{{ end }}{{ end -}}
+    {{- with $p.homepage }}{{ if not (strings.HasPrefix . "https://") }}{{ errorf "data/people.yaml: %q homepage must be https" $p.id }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $file := slice "projects" "resources" -}}
+  {{- range (index hugo.Data $file | default slice) -}}
+    {{- if .public -}}
+      {{- if not (and .id .title_en .url) }}{{ errorf "data/%s.yaml: a public entry needs id, title_en and url" $file }}{{ end -}}
+      {{- if not (strings.HasPrefix .url "https://") }}{{ errorf "data/%s.yaml: %q url must be https" $file .id }}{{ end -}}
+      {{- if not .license }}{{ errorf "data/%s.yaml: %q must state a license" $file .id }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $lab := hugo.Data.lab -}}
+{{- if ne $lab.name_en "INVAR Lab" }}{{ errorf "data/lab.yaml: name_en must be exactly \"INVAR Lab\"" }}{{ end -}}
+{{- if ne $lab.subtitle_en "Learning · Information · Structure" }}{{ errorf "data/lab.yaml: subtitle_en must be \"Learning · Information · Structure\"" }}{{ end -}}
+{{- with $lab.contact_email }}{{ if not (findRE `^[^@\s]+@[^@\s]+\.[^@\s]+$` .) }}{{ errorf "data/lab.yaml: contact_email %q is not a valid address" . }}{{ end }}{{ end -}}
+{{- with $lab.founder_profile_url }}{{ if not (strings.HasPrefix . "https://") }}{{ errorf "data/lab.yaml: founder_profile_url must be https" }}{{ end }}{{ end -}}
+{{- return true -}}

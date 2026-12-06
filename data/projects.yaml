@@ -1,0 +1,5 @@
+# Public code, teaching material, and experimental projects.
+# List only projects that already exist publicly and that the owner approved.
+# Fields: id, title_en, title_zh, summary_en, summary_zh, url, license, kind (code|course|experiment),
+#         programs (ids), updated (YYYY-MM-DD), public (true to render)
+[]

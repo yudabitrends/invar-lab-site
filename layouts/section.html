@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="container narrow page">
+  {{ partial "page-header.html" . }}
+  {{- with .Content }}
+  <div class="prose">{{ . }}</div>
+  {{- end }}
+  {{- with .RegularPages }}
+  <ul class="plain-list">
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</div>
+{{ end }}

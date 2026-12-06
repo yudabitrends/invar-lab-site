@@ -1,0 +1,117 @@
+# Research page data. IDs are stable — never rename an id once published.
+# Text fields come in _en / _zh pairs; templates fall back to _en when _zh is missing.
+
+foundations:
+  - id: learning-theory
+    title_en: Learning Theory
+    title_zh: 学习理论
+    summary_en: >-
+      When and why does learning from finite data succeed? We study the
+      conditions under which a learner generalises, how much data it needs,
+      and what its training dynamics converge to.
+    summary_zh: 从有限数据中学习何时能够成功、为何能够成功？我们研究学习者得以泛化的条件、所需的数据量，以及训练动力学最终收敛到何处。
+    topics_en: [Generalisation, Sample complexity, Representation learning, Optimisation and learning dynamics]
+    topics_zh: [泛化, 样本复杂度, 表示学习, 优化与学习动力学]
+  - id: statistical-theory
+    title_en: Statistical Theory
+    title_zh: 统计理论
+    summary_en: >-
+      What can be inferred from data, and with what precision? We study
+      whether a model's parameters are determined by what is observed, and
+      the limits that no estimator can beat.
+    summary_zh: 从数据中能够推断出什么，精度又能达到多少？我们研究模型参数是否由观测唯一确定，以及任何估计方法都无法突破的极限。
+    topics_en: [Identifiability, Estimation, Statistical limits, High-dimensional inference, Finite-sample analysis]
+    topics_zh: [可识别性, 估计, 统计极限, 高维推断, 有限样本分析]
+  - id: signal-processing
+    title_en: Signal Processing
+    title_zh: 信号处理
+    summary_en: >-
+      How can structure be recovered from indirect, mixed, or noisy
+      measurements? We study decompositions and inverse problems together
+      with the measurement process that produces the data.
+    summary_zh: 如何从间接、混叠或含噪的测量中恢复结构？我们把信号分解与逆问题同产生数据的测量过程放在一起研究。
+    topics_en: [Signal decomposition, Blind source separation, Inverse problems, Multimodal analysis and measurement]
+    topics_zh: [信号分解, 盲源分离, 逆问题, 多模态分析与测量]
+
+also_draws_on_en: [Information theory, Optimisation, Theory of computation, Mathematical physics]
+also_draws_on_zh: [信息论, 优化, 计算理论, 数学物理]
+
+questions:
+  - id: identifiability
+    title_en: Identifiability
+    title_zh: 可识别性
+    definition_en: Do the observations determine the underlying structure uniquely, up to symmetries that cannot be resolved?
+    definition_zh: 观测是否在不可消除的对称性之外唯一地确定了背后的结构？
+  - id: estimability
+    title_en: Estimability
+    title_zh: 可估计性
+    definition_en: Given finite and noisy data, how accurately can an identifiable quantity be estimated, and what limits apply to every method?
+    definition_zh: 在有限且含噪的数据下，一个可识别的量能被估计到多准？哪些极限对所有方法都成立？
+  - id: learnability
+    title_en: Learnability
+    title_zh: 可学习性
+    definition_en: Can a procedure find a good solution from samples, and how many samples does it need?
+    definition_zh: 是否存在从样本中找到好解的方法？它需要多少样本？
+  - id: computability
+    title_en: Computability
+    title_zh: 可计算性
+    definition_en: Can a statistically possible solution be reached with realistic computation, or is there a gap between what is knowable and what is tractable?
+    definition_zh: 统计上可行的解能否以现实的计算代价得到？“可知”与“可算”之间是否存在差距？
+  - id: invariance
+    title_en: Invariance
+    title_zh: 不变性
+    definition_en: Which properties persist across transformations, environments, and measurement conditions, and how can they be exploited?
+    definition_zh: 哪些性质在变换、环境与测量条件改变时保持不变？如何利用这些性质？
+
+# Candidate application directions. Each is written as
+# "mathematical question -> testable scientific task". None claims results.
+directions:
+  - id: llm-foundation-models
+    title_en: LLMs and Foundation Models
+    title_zh: 大语言模型与基础模型
+    math_en: Learnability and identifiability of structured representations in large models.
+    math_zh: 大模型中结构化表示的可学习性与可识别性。
+    task_en: State predictions about what a model can and cannot represent, and check them in controlled experiments.
+    task_zh: 对模型能够与不能表示什么给出预测，并在受控实验中检验。
+  - id: medical-imaging-neuroscience
+    title_en: Medical Imaging and Neuroscience
+    title_zh: 医学影像与神经科学
+    math_en: Source separation and inverse problems under realistic noise and mixing.
+    math_zh: 真实噪声与混叠条件下的源分离和逆问题。
+    task_en: Determine which components of imaging data are recoverable, and with what uncertainty.
+    task_zh: 确定影像数据中哪些成分可以恢复，以及恢复的不确定度。
+  - id: proteomics
+    title_en: Proteomics
+    title_zh: 蛋白组学
+    math_en: Latent-variable models with explicit measurement noise.
+    math_zh: 显式刻画测量噪声的潜变量模型。
+    task_en: Separate biological signal from measurement artefacts in proteomic data and quantify what remains uncertain.
+    task_zh: 在蛋白组数据中区分生物信号与测量伪影，并量化剩余的不确定性。
+  - id: bioinformatics
+    title_en: Bioinformatics
+    title_zh: 生物信息学
+    math_en: High-dimensional inference with few samples.
+    math_zh: 小样本条件下的高维推断。
+    task_en: Characterise when structure found in sequence and omics data is statistically supported.
+    task_zh: 刻画序列与组学数据中发现的结构在何种条件下具有统计依据。
+  - id: computer-networks
+    title_en: Computer Networks
+    title_zh: 计算机网络
+    math_en: Inference and optimisation on graphs with partial observation.
+    math_zh: 部分观测下图结构上的推断与优化。
+    task_en: Relate measurable network behaviour to the structural assumptions that explain it.
+    task_zh: 将可测量的网络行为与能够解释它的结构假设联系起来。
+  - id: ai-infrastructure
+    title_en: AI Infrastructure
+    title_zh: AI 基础设施
+    math_en: Resource allocation and scheduling as structured optimisation.
+    math_zh: 作为结构化优化问题的资源分配与调度。
+    task_en: Derive scheduling principles whose predictions can be compared with system measurements.
+    task_zh: 推导调度原则，使其预测可以与系统实测数据对照。
+  - id: physics-complex-systems
+    title_en: Physics and Complex Systems
+    title_zh: 物理与复杂系统
+    math_en: Inverse problems and the detection of phase transitions.
+    math_zh: 逆问题与相变识别。
+    task_en: Test whether transitions predicted by theory can be detected from finite data.
+    task_zh: 检验理论预言的相变能否从有限数据中被探测到。

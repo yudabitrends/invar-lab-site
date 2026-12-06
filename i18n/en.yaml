@@ -1,0 +1,97 @@
+# UI strings — English
+skip_to_content: Skip to main content
+primary_nav: Primary
+footer_nav: Footer
+menu: Menu
+home: Home
+switch_language: 中文
+switch_language_label: 切换到中文
+theme_toggle: Switch colour theme
+theme_light: Light
+theme_dark: Dark
+
+status_label: Status
+status_active: Active
+status_exploratory: Exploratory
+status_proposed: Proposed
+status_archived: Archived
+status_note: "Active: ongoing work. Exploratory: scoping and early formulation. Proposed: a direction we intend to open; no results are claimed."
+
+home_mission: Mission
+home_foundations: Theoretical foundations
+home_directions: Where the theory is tested
+home_directions_lead: Candidate directions, each framed as a mathematical question with a testable scientific task. They describe intent, not results.
+home_focus: Current focus
+home_all_programs: All research programs
+home_research_link: Research overview
+home_news: News
+home_all_news: All news
+home_join_title: Work with us
+home_join_text: We welcome collaboration on theory, proofs, experiments, open-source software, and scientific writing.
+home_join_cta: How to get involved
+
+foundations_title: Methodological foundations
+also_draws_on: The group also draws on
+questions_title: Basic scientific questions
+questions_lead: Five questions recur across our work. We treat them as open problems to be made precise case by case, not as settled results.
+directions_title: Cross-domain directions
+math_question: Mathematical question
+testable_task: Testable task
+topics: Topics
+
+programs_note: Programs are long-term lines of inquiry, not departments. Each carries a status that we review and update.
+open_questions: Open questions
+related_publications: Related publications
+related_publications_empty: No public publications are linked to this program yet.
+public_links: Public links
+last_reviewed: Last reviewed
+program_details: Program details
+back_to_programs: All research programs
+
+people_founder: Founder
+people_members: Members
+people_collaborators: Collaborators
+people_alumni: Alumni
+people_note: Members and collaborators are listed only after they have agreed and their details have been verified.
+role_founder: Founder
+homepage: Homepage
+research_interests: Research interests
+
+pub_empty: Verified publication records are being compiled and will appear here after review.
+pub_founder_prior: Prior work by the founder
+pub_founder_prior_note: Published before or outside INVAR Lab. Listed for context; not INVAR Lab output.
+pub_lab_related: INVAR Lab work
+pub_status_published: Published
+pub_status_accepted: Accepted
+pub_status_preprint: Preprint
+pub_status_working_paper: Working paper
+pub_status_technical_report: Technical report
+pub_link_doi: DOI
+pub_link_preprint: Preprint
+pub_link_code: Code
+
+projects_empty: No public projects have been released yet.
+resources_empty: No public resources have been released yet.
+news_empty: No announcements yet.
+license: Licence
+version: Version
+updated: Updated
+
+contact_pending: A public contact channel will be published here once it is confirmed.
+contact_email: Email
+contact_github: GitHub
+contact_founder_page: Founder's page
+contact_no_form: This site has no contact form and collects no personal data.
+
+facts_title: At a glance
+fact_type: Type
+fact_founder: Founder
+fact_established: Established
+identity_title: Organisational status
+
+footer_china_access: China access
+not_found_title: Page not found
+not_found_text: The page you requested does not exist or has moved.
+not_found_home: Home
+not_found_research: Research
+not_found_other: 中文首页

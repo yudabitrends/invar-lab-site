@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{- $id := .Params.program_id | default .File.ContentBaseName -}}
+{{- $matches := where hugo.Data.programs "id" $id -}}
+{{- if not $matches }}{{ errorf "programs page %q: no program with id %q in data/programs.yaml" .File.Path $id }}{{ end -}}
+{{- $prog := index $matches 0 -}}
+<article class="container narrow page">
+  <header class="page-header">
+    <h1>{{ partial "l.html" (dict "o" $prog "k" "title") }}</h1>
+    <p>{{ partial "status.html" $prog.status }}</p>
+    <p class="lead">{{ partial "l.html" (dict "o" $prog "k" "summary") }}</p>
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- with partial "l.html" (dict "o" $prog "k" "questions") }}
+  <section class="block" aria-labelledby="oq-h">
+    <h2 id="oq-h">{{ T "open_questions" }}</h2>
+    <ul>
+      {{- range . }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <section class="block" aria-labelledby="rp-h">
+    <h2 id="rp-h">{{ T "related_publications" }}</h2>
+    {{- $related := slice }}
+    {{- range partial "public-publications.html" . }}
+      {{- if in ($prog.related_publication_ids | default slice) .id }}{{ $related = $related | append . }}{{ end }}
+    {{- end }}
+    {{- if $related }}
+    <ul class="publication-list">
+      {{- range $related }}{{ partial "publication.html" . }}{{ end }}
+    </ul>
+    {{- else }}
+    <p class="empty-state">{{ T "related_publications_empty" }}</p>
+    {{- end }}
+  </section>
+
+  {{- with $prog.public_links }}
+  <section class="block" aria-labelledby="pl-h">
+    <h2 id="pl-h">{{ T "public_links" }}</h2>
+    <ul>
+      {{- range . }}
+      <li><a href="{{ .url }}" rel="noopener">{{ .label }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <p class="note">{{ T "last_reviewed" }}{{ if eq site.Language.Lang "zh" }}：{{ else }}: {{ end }}<time datetime="{{ time.Format "2006-01-02" $prog.last_reviewed }}">{{ time.Format ":date_long" $prog.last_reviewed }}</time></p>
+  {{- with .Parent }}
+  <p class="more"><a href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> {{ T "back_to_programs" }}</a></p>
+  {{- end }}
+</article>
+{{ end }}

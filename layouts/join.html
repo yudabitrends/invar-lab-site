@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="container narrow page">
+  {{ partial "page-header.html" . }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  <section class="block" aria-labelledby="join-contact-h">
+    <h2 id="join-contact-h">{{ with site.GetPage "/contact" }}{{ .Title }}{{ end }}</h2>
+    {{ partial "contact-channels.html" . }}
+  </section>
+</article>
+{{ end }}

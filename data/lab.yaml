@@ -1,0 +1,52 @@
+# INVAR Lab — single source of truth for brand and identity values.
+# Templates read from here; never hardcode these in pages.
+# A null value means "not confirmed": templates must hide the element entirely
+# (no placeholder text such as "TBD" or "中文名待定").
+
+name_en: INVAR Lab
+name_zh: null                # Chinese name undecided. Do NOT invent a translation.
+subtitle_en: Learning · Information · Structure
+subtitle_zh: 学习 · 信息 · 结构   # descriptive text, not a Chinese organisation name
+tagline_en: Many domains. One structure.
+tagline_zh: 生命不息，理论不止      # founder's motto; not a translation of tagline_en
+description_en: Mathematical Foundations and Scientific Discovery
+description_zh: 数学基础与科学发现  # REVIEW: literal rendering of description_en, pending owner approval
+organization_type_en: Independent Research Group
+organization_type_zh: 独立科研团队
+founder: Yuda Bi
+established: 2026-12-06
+
+# Hosting (non-secret)
+domain: invarlab.com          # tentative until the owner confirms the purchase
+primary_host: www.invarlab.com
+cn_host: cn.invarlab.com
+cn_mirror_enabled: false      # set true only after cn host passes real HTTPS verification
+repo: invar-lab-site
+prod_branch: main
+
+# Public contact channels — null until the owner confirms each one
+contact_email: null
+github_org: null
+founder_profile_url: null
+
+intro_en: >-
+  INVAR Lab is an independent, theory-driven research group exploring the
+  mathematical foundations of learning, information, and structure. We develop
+  rigorous principles of learning, statistical inference, and signal
+  processing, and investigate how these principles can illuminate problems
+  across artificial intelligence, medicine, biology, computing, and physics.
+  Our goal is to connect fundamental theory with testable scientific and
+  technological questions.
+intro_zh: >-
+  INVAR Lab 是一个以理论为驱动力的独立科研团队，致力于研究学习、信息与结构背后的数学基础。
+  我们以学习理论、统计理论和信号处理为主要方法论，在人工智能、医学、生物学、计算系统与物理学中
+  寻找可迁移的理论原则，并通过严谨证明与可复现实验检验这些原则。
+
+identity_statement_en: >-
+  INVAR Lab is an independent research group. It is not a separate legal
+  entity, not an official unit of any university, hospital, or institute, and
+  not an employer. Members take part in a personal capacity; their
+  institutional affiliations are their own and imply no endorsement.
+identity_statement_zh: >-
+  INVAR Lab 是一个独立科研团队，不是独立法人，不是任何高校、医院或研究机构的官方单位，也不是用人单位。
+  成员以个人身份参与，其所在机构的隶属关系仅属于成员本人，不代表该机构的认可或背书。

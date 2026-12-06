@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $pubs := partial "public-publications.html" . -}}
+{{- $lab := where $pubs "attribution" "lab_related_work" -}}
+{{- $prior := where $pubs "attribution" "founder_prior_work" -}}
+<article class="container narrow page">
+  {{ partial "page-header.html" . }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- if not $pubs }}
+  <p class="empty-state">{{ T "pub_empty" }}</p>
+  {{- end }}
+
+  {{- with $lab }}
+  <section class="block" aria-labelledby="lab-work-h">
+    <h2 id="lab-work-h">{{ T "pub_lab_related" }}</h2>
+    <ul class="publication-list">
+      {{- range . }}{{ partial "publication.html" . }}{{ end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- with $prior }}
+  <section class="block" aria-labelledby="prior-work-h">
+    <h2 id="prior-work-h">{{ T "pub_founder_prior" }}</h2>
+    <p class="note">{{ T "pub_founder_prior_note" }}</p>
+    <ul class="publication-list">
+      {{- range . }}{{ partial "publication.html" . }}{{ end }}
+    </ul>
+  </section>
+  {{- end }}
+</article>
+{{ end }}

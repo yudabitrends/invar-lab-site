@@ -1,0 +1,275 @@
+# Production release: build ONCE, QA that build, upload the SAME artifact to
+# Cloudflare Pages and EdgeOne Pages, then verify both hosts.
+#
+# Manual only (workflow_dispatch). Do not add a push trigger until at least one
+# owner-confirmed rehearsal has succeeded — see docs/DEPLOYMENT.md.
+#
+# Required in the GitHub "production" environment (entered by the site owner;
+# real values never appear in this repository):
+#   secrets:   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, EDGEONE_API_TOKEN
+#   variables: CLOUDFLARE_PROJECT, EDGEONE_PROJECT, PRIMARY_HOST, CN_HOST
+# PRIMARY_HOST / CN_HOST may stay unset until the custom domains are bound;
+# post-deploy verification of an unset host is skipped and reported as such.
+name: Deploy (production)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type DEPLOY to release the selected ref to production'
+        required: true
+        type: string
+      target:
+        description: 'Upload target. Use a single platform only to repair a half-finished release.'
+        required: true
+        type: choice
+        default: both
+        options: [both, cloudflare, edgeone]
+
+permissions:
+  contents: read
+
+# One production release at a time; never cancel a release half-way, or the
+# two platforms could end up on different versions.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and QA (single build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Refuse anything but a confirmed release of main
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "DEPLOY" ]; then
+            echo "::error::Confirmation text was not DEPLOY. Nothing was deployed."
+            exit 1
+          fi
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Production releases run from main only (got $GITHUB_REF)."
+            exit 1
+          fi
+
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install Hugo (pinned version, pinned checksum)
+        run: bash scripts/install-hugo.sh
+
+      - name: Install test dependencies from the lockfile
+        run: npm ci --ignore-scripts
+
+      - name: Install the Playwright browser
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: Unit tests for the check scripts
+        run: python -m unittest discover -s tests/python -v
+
+      - name: Build and static QA
+        run: bash scripts/build.sh
+
+      - name: Browser QA against the built site
+        run: npx --no-install playwright test
+
+      - name: Upload the release artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.sha }}
+          path: |
+            public/
+            build/release-manifest.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qa-${{ github.sha }}
+          path: |
+            playwright-report/
+            reports/screenshots/
+            reports/logs/
+          if-no-files-found: warn
+          retention-days: 90
+
+  deploy:
+    name: Upload the same artifact to both platforms, then verify
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - name: Check out (scripts and pinned deploy tools only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: tools/deploy/package-lock.json
+
+      - name: Download the artifact built by this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-${{ github.sha }}
+          path: .
+
+      - name: Verify every file against the manifest
+        run: python scripts/release-manifest.py public --verify build/release-manifest.json
+
+      - name: Require a clean, committed build
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          info = json.load(open("public/release.json", encoding="utf-8"))
+          if info["commit"] != os.environ["GITHUB_SHA"] or info["dirty"]:
+              sys.exit(f"release.json does not describe a clean build of {os.environ['GITHUB_SHA']}: {info}")
+          print("release:", info["commit"])
+          PY
+
+      - name: Check that deployment settings are present
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PROJECT: ${{ vars.CLOUDFLARE_PROJECT }}
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+          EDGEONE_PROJECT: ${{ vars.EDGEONE_PROJECT }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          missing=""
+          need() { if [ -z "${!1:-}" ]; then missing="$missing $1"; fi; }
+          if [ "$TARGET" != "edgeone" ]; then need CLOUDFLARE_API_TOKEN; need CLOUDFLARE_ACCOUNT_ID; need CLOUDFLARE_PROJECT; fi
+          if [ "$TARGET" != "cloudflare" ]; then need EDGEONE_API_TOKEN; need EDGEONE_PROJECT; fi
+          if [ -n "$missing" ]; then
+            echo "::error::BLOCKED — not configured in the production environment:$missing. Nothing was deployed."
+            exit 1
+          fi
+
+      - name: Install the pinned deploy CLIs from the lockfile
+        working-directory: tools/deploy
+        run: npm ci --ignore-scripts
+
+      # Cloudflare Pages, Direct Upload project. --branch main marks it as the
+      # production deployment. No shell tracing; the token is read from the environment.
+      - name: Deploy to Cloudflare Pages
+        id: cloudflare
+        if: inputs.target != 'edgeone'
+        working-directory: tools/deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PROJECT: ${{ vars.CLOUDFLARE_PROJECT }}
+        run: |
+          npx --no-install wrangler pages deploy ../../public \
+            --project-name "$CLOUDFLARE_PROJECT" \
+            --branch main \
+            --commit-hash "$GITHUB_SHA" \
+            --commit-message "release $GITHUB_SHA" \
+            --commit-dirty=false
+
+      # EdgeOne Pages ("Makers" in CLI 1.7.x), Direct Upload project.
+      # -a overseas = global availability EXCLUDING mainland China. The CLI default
+      # is "global", which includes mainland nodes and requires an ICP filing.
+      # The directory is already built; it contains no package.json, so the CLI
+      # has nothing to build. Post-deploy hashing below proves it was not altered.
+      - name: Deploy to EdgeOne Pages
+        id: edgeone
+        if: inputs.target != 'cloudflare'
+        working-directory: tools/deploy
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+          EDGEONE_PROJECT: ${{ vars.EDGEONE_PROJECT }}
+        run: |
+          npx --no-install edgeone makers deploy ../../public \
+            -n "$EDGEONE_PROJECT" \
+            -t "$EDGEONE_API_TOKEN" \
+            -e production \
+            -a overseas
+
+      # Post-deploy verification. Hosts that are not configured yet are skipped
+      # and reported as NOT RUN — never as a pass.
+      - name: Compare live hosts with the manifest
+        id: verify
+        env:
+          PRIMARY_HOST: ${{ vars.PRIMARY_HOST }}
+          CN_HOST: ${{ vars.CN_HOST }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          hosts=()
+          if [ -n "$PRIMARY_HOST" ] && [ "$TARGET" != "edgeone" ]; then hosts+=(--host "$PRIMARY_HOST"); fi
+          if [ -n "$CN_HOST" ] && [ "$TARGET" != "cloudflare" ]; then hosts+=(--host "$CN_HOST"); fi
+          if [ "${#hosts[@]}" -eq 0 ]; then
+            echo "::warning::Live verification NOT RUN — PRIMARY_HOST / CN_HOST are not set for the selected target. Check the platform preview URLs by hand."
+            echo "result=NOT RUN (no hosts configured)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # CDN propagation is not instant; retry for a few minutes before failing.
+          for attempt in 1 2 3 4 5 6; do
+            if python scripts/verify-live.py --manifest build/release-manifest.json "${hosts[@]}" --report reports/live-verify.json; then
+              echo "result=PASS (from this runner only; not a mainland China measurement)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "attempt $attempt failed; waiting 30 s"
+            sleep 30
+          done
+          echo "result=FAIL" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: Upload the verification report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: live-verify-${{ github.sha }}
+          path: reports/live-verify.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Summarise
+        if: always()
+        env:
+          TARGET: ${{ inputs.target }}
+          CF_OUTCOME: ${{ steps.cloudflare.outcome }}
+          EO_OUTCOME: ${{ steps.edgeone.outcome }}
+          VERIFY_RESULT: ${{ steps.verify.outputs.result }}
+        run: |
+          {
+            echo "## Release $GITHUB_SHA"
+            echo ""
+            echo "| Platform | Upload step |"
+            echo "|---|---|"
+            echo "| Cloudflare Pages | ${CF_OUTCOME:-not run} |"
+            echo "| EdgeOne Pages | ${EO_OUTCOME:-not run} |"
+            echo ""
+            echo "Live verification: ${VERIFY_RESULT:-NOT RUN}"
+            echo ""
+            echo "Target: \`$TARGET\`. If exactly one platform failed, the two hosts now differ:"
+            echo "re-run this workflow for the SAME commit with the failed platform as target,"
+            echo "or roll the other platform back (docs/DEPLOYMENT.md, section Rollback)."
+          } >> "$GITHUB_STEP_SUMMARY"

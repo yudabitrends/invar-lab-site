@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" role="img" aria-labelledby="wm-title wm-desc">
+  <title id="wm-title">INVAR Lab</title>
+  <desc id="wm-desc">INVAR Lab wordmark above the line Learning · Information · Structure</desc>
+  <text x="400" y="142" text-anchor="middle" font-family="Charter, 'Bitstream Charter', Georgia, Cambria, 'Times New Roman', serif" font-size="118"><tspan font-weight="700" letter-spacing="1" fill="#000000">INVAR</tspan><tspan dx="28" font-weight="400" fill="#000000">Lab</tspan></text>
+  <line x1="112" y1="180" x2="688" y2="180" stroke="#000000" stroke-width="1.5"/>
+  <text x="400" y="224" text-anchor="middle" font-family="Charter, 'Bitstream Charter', Georgia, Cambria, 'Times New Roman', serif" font-size="27" letter-spacing="5.5" fill="#000000">Learning · Information · Structure</text>
+</svg>

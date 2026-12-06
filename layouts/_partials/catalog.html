@@ -1,0 +1,20 @@
+{{- /* Shared list for projects and resources.
+       partial "catalog.html" (dict "items" $slice "empty" "projects_empty") */ -}}
+{{- $items := where (.items | default slice) "public" true -}}
+{{- if $items }}
+<ul class="catalog">
+  {{- range $items }}
+  <li class="card" id="{{ .id }}">
+    <h2>{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ partial "l.html" (dict "o" . "k" "title") }}{{ with .url }}</a>{{ end }}</h2>
+    {{- with partial "l.html" (dict "o" . "k" "summary") }}<p>{{ . }}</p>{{ end }}
+    <dl class="meta-inline">
+      {{- with .license }}<div><dt>{{ T "license" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{- with .version }}<div><dt>{{ T "version" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{- with .updated }}<div><dt>{{ T "updated" }}</dt><dd><time datetime="{{ time.Format "2006-01-02" . }}">{{ time.Format ":date_long" . }}</time></dd></div>{{ end }}
+    </dl>
+  </li>
+  {{- end }}
+</ul>
+{{- else }}
+<p class="empty-state">{{ T .empty }}</p>
+{{- end }}

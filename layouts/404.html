@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article class="container narrow page not-found">
+  <header class="page-header">
+    <p class="eyebrow">404</p>
+    <h1>{{ T "not_found_title" }}</h1>
+    <p class="lead">{{ T "not_found_text" }}</p>
+  </header>
+  <ul class="plain-list">
+    <li><a href="{{ site.Home.RelPermalink }}">{{ T "not_found_home" }}</a></li>
+    {{- with site.GetPage "/research" }}
+    <li><a href="{{ .RelPermalink }}">{{ T "not_found_research" }}</a></li>
+    {{- end }}
+    {{- range site.Home.Translations }}
+    <li><a href="{{ .RelPermalink }}" lang="{{ .Site.Params.htmlLang }}" hreflang="{{ .Site.Params.htmlLang }}">{{ T "not_found_other" }}</a></li>
+    {{- end }}
+  </ul>
+</article>
+{{ end }}

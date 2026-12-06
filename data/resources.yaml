@@ -1,0 +1,5 @@
+# Open textbooks, lecture notes, technical reports, datasets, and code resources.
+# Every entry must state its licence and version.
+# Fields: id, title_en, title_zh, summary_en, summary_zh, url, kind (textbook|notes|report|data|code),
+#         license, version, updated (YYYY-MM-DD), public (true to render)
+[]

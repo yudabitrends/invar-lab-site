@@ -1,0 +1,20 @@
+{
+  "name": "invar-lab-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "INVAR Lab website — development tooling only (browser tests and brand asset rendering). The site itself is plain static HTML/CSS built by Hugo.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "serve": "node scripts/serve-public.mjs",
+    "test:e2e": "playwright test",
+    "brand": "node scripts/render-brand.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2"
+  }
+}

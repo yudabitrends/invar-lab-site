@@ -1,0 +1,36 @@
+# Structured publication records. One record per paper, shared by both languages.
+# Add a record ONLY when it can be verified from a public source, and only
+# after the owner approves it (see docs/CONTENT_GUIDE.md).
+#
+# Fields:
+#   id           stable identifier, e.g. bi2025-short-title
+#   title        original title (not translated)
+#   authors      list, in the published order
+#   year         integer
+#   venue        journal/conference; only for published/accepted work with evidence
+#   doi          verified DOI without the https://doi.org/ prefix (or null)
+#   preprint_url public preprint link, e.g. arXiv (or null)
+#   code_url     public code link (or null)
+#   status       published | accepted | preprint | working_paper | technical_report | under_review
+#   attribution  founder_prior_work | lab_related_work
+#   abstract     optional
+#   tags         list
+#   programs     list of ids from data/programs.yaml
+#   public       true to render. under_review records must stay public: false.
+#
+# Example (commented out — not rendered):
+# - id: example2026-title
+#   title: "..."
+#   authors: ["A. Author", "B. Author"]
+#   year: 2026
+#   venue: null
+#   doi: null
+#   preprint_url: null
+#   code_url: null
+#   status: preprint
+#   attribution: lab_related_work
+#   abstract: null
+#   tags: []
+#   programs: []
+#   public: false
+[]

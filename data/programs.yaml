@@ -1,0 +1,150 @@
+# Long-term research programs (not departments; no program has a "head").
+# status: active | exploratory | proposed | archived
+#   active      — real ongoing work the owner has confirmed
+#   exploratory — reading, scoping, early formulation
+#   proposed    — a direction we intend to open; no work is claimed
+#   archived    — closed
+# Only the owner may promote a program to "active".
+# related_publication_ids must reference ids in data/publications.yaml.
+# has_page: true requires content/{en,zh}/programs/<id>.md to exist.
+
+- id: ica-source-separation
+  title_en: ICA and Source Separation
+  title_zh: 独立成分分析与源分离
+  status: proposed          # REVIEW: owner to confirm "active" or "proposed"
+  featured: true
+  has_page: true
+  summary_en: >-
+    Mathematical foundations of independent component analysis and blind
+    source separation: when sources are identifiable, how accurately they can
+    be estimated, and what the optimisation landscape looks like.
+  summary_zh: 独立成分分析与盲源分离的数学基础：源在何种条件下可识别，能被估计到多准，以及优化问题的几何结构。
+  questions_en:
+    - Under which assumptions is a mixing model identifiable, and up to which symmetries?
+    - What are the statistical limits of separation with finite samples and noise?
+    - How does the geometry of the objective shape what algorithms can reach?
+  questions_zh:
+    - 混合模型在哪些假设下可识别？可识别到哪些对称性为止？
+    - 在有限样本和噪声下，分离的统计极限是什么？
+    - 目标函数的几何结构如何决定算法能够到达的解？
+  related_publication_ids: []
+  public_links: []
+  last_reviewed: 2026-12-07
+
+- id: statistical-limits-inference
+  title_en: Statistical Limits and Inference
+  title_zh: 统计极限与推断
+  status: exploratory
+  summary_en: Fundamental limits of estimation and testing in high dimensions, and finite-sample guarantees that hold outside asymptotic regimes.
+  summary_zh: 高维情形下估计与检验的基本极限，以及在渐近区域之外仍然成立的有限样本保证。
+  questions_en:
+    - Which lower bounds apply to every estimator for a given model class?
+    - When do finite-sample results differ materially from asymptotic theory?
+  questions_zh:
+    - 对给定的模型类，哪些下界对所有估计量都成立？
+    - 有限样本结果在何时与渐近理论有实质差别？
+  related_publication_ids: []
+  public_links: []
+  last_reviewed: 2026-12-07
+
+- id: learning-representation
+  title_en: Learning and Representation
+  title_zh: 学习与表示
+  status: exploratory
+  summary_en: Generalisation, sample complexity, and the dynamics by which learning systems form representations.
+  summary_zh: 泛化、样本复杂度，以及学习系统形成表示的动力学过程。
+  questions_en:
+    - What makes a learned representation identifiable rather than arbitrary?
+    - How do optimisation dynamics select among solutions that fit the data equally well?
+  questions_zh:
+    - 是什么使学到的表示可识别，而不是任意的？
+    - 在同样拟合数据的多个解之间，优化动力学如何做出选择？
+  related_publication_ids: []
+  public_links: []
+  last_reviewed: 2026-12-07
+
+- id: information-invariance
+  title_en: Information and Invariance
+  title_zh: 信息与不变性
+  status: exploratory
+  summary_en: Information-theoretic descriptions of structure, and the invariances that make a principle transfer from one domain to another.
+  summary_zh: 用信息论刻画结构，并研究使一个原则得以从一个领域迁移到另一个领域的不变性。
+  questions_en:
+    - Which invariances are shared by problems that look unrelated on the surface?
+    - How much information about a structure survives a given measurement process?
+  questions_zh:
+    - 表面上无关的问题之间共享哪些不变性？
+    - 关于某个结构的信息有多少能在给定的测量过程中保留下来？
+  related_publication_ids: []
+  public_links: []
+  last_reviewed: 2026-12-07
+
+- id: ai-foundation-models
+  title_en: AI and Foundation Models
+  title_zh: 人工智能与基础模型
+  status: proposed
+  summary_en: Theory-led questions about what large models can learn and represent, stated so that they can be tested.
+  summary_zh: 以理论为先导，研究大模型能够学到和表示什么，并把问题表述成可以检验的形式。
+  questions_en:
+    - Which structured representations are learnable by a given architecture and data regime?
+  questions_zh:
+    - 在给定的架构与数据条件下，哪些结构化表示是可学习的？
+  related_publication_ids: []
+  public_links: []
+  last_reviewed: 2026-12-07
+
+- id: neuroimaging
+  title_en: Neuroimaging
+  title_zh: 神经影像
+  status: proposed
+  summary_en: Source separation, inverse problems, and multimodal analysis for imaging data, with explicit attention to what is recoverable.
+  summary_zh: 面向影像数据的源分离、逆问题与多模态分析，并明确关注哪些内容可以恢复。
+  questions_en:
+    - Which decompositions of imaging data are stable across subjects, sites, and acquisition settings?
+  questions_zh:
+    - 影像数据的哪些分解在被试、站点与采集条件变化时保持稳定？
+  related_publication_ids: []
+  public_links: []
+  last_reviewed: 2026-12-07
+
+- id: computational-biology-proteomics
+  title_en: Computational Biology and Proteomics
+  title_zh: 计算生物学与蛋白组学
+  status: proposed
+  summary_en: Latent-variable modelling and high-dimensional inference for omics data with explicit measurement noise.
+  summary_zh: 面向组学数据的潜变量建模与高维推断，显式处理测量噪声。
+  questions_en:
+    - How should measurement noise be modelled so that biological conclusions remain identifiable?
+  questions_zh:
+    - 应如何对测量噪声建模，才能使生物学结论保持可识别？
+  related_publication_ids: []
+  public_links: []
+  last_reviewed: 2026-12-07
+
+- id: networks-ai-systems
+  title_en: Networks and AI Systems
+  title_zh: 网络与 AI 系统
+  status: proposed
+  summary_en: Structure in computer networks and AI infrastructure, including resource allocation and scheduling.
+  summary_zh: 计算机网络与 AI 基础设施中的结构，包括资源分配与调度。
+  questions_en:
+    - Which structural assumptions make scheduling and allocation problems tractable?
+  questions_zh:
+    - 哪些结构假设能使调度与分配问题变得可解？
+  related_publication_ids: []
+  public_links: []
+  last_reviewed: 2026-12-07
+
+- id: physics-complex-systems
+  title_en: Physics and Complex Systems
+  title_zh: 物理与复杂系统
+  status: proposed
+  summary_en: Inverse problems and the identification of phase transitions in physical and complex systems.
+  summary_zh: 物理系统与复杂系统中的逆问题和相变识别。
+  questions_en:
+    - When can a phase transition predicted by theory be detected from finite observations?
+  questions_zh:
+    - 理论预言的相变在何时可以从有限观测中被探测到？
+  related_publication_ids: []
+  public_links: []
+  last_reviewed: 2026-12-07

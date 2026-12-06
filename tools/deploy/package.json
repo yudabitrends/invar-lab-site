@@ -1,0 +1,13 @@
+{
+  "name": "invar-lab-site-deploy-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned deployment CLIs. Installed only by the production deploy workflow (npm ci --ignore-scripts), never by the test job.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "edgeone": "1.7.8",
+    "wrangler": "4.171.0"
+  }
+}

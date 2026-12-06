@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $lab := hugo.Data.lab -}}
+<article class="container narrow page">
+  {{ partial "page-header.html" . }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  <section class="facts" aria-labelledby="facts-h">
+    <h2 id="facts-h">{{ T "facts_title" }}</h2>
+    <dl class="fact-list">
+      <div><dt>{{ T "fact_type" }}</dt><dd>{{ partial "l.html" (dict "o" $lab "k" "organization_type") }}</dd></div>
+      <div><dt>{{ T "fact_founder" }}</dt><dd>{{ $lab.founder }}</dd></div>
+      <div><dt>{{ T "fact_established" }}</dt><dd><time datetime="{{ time.Format "2006-01-02" $lab.established }}">{{ time.Format ":date_long" $lab.established }}</time></dd></div>
+    </dl>
+  </section>
+
+  <section class="identity" aria-labelledby="identity-h">
+    <h2 id="identity-h">{{ T "identity_title" }}</h2>
+    <p>{{ partial "l.html" (dict "o" $lab "k" "identity_statement") }}</p>
+  </section>
+</article>
+{{ end }}

@@ -1,0 +1,56 @@
+{{- $valid := partialCached "validate-data.html" . -}}
+{{- $lab := hugo.Data.lab -}}
+{{- $subtitle := partial "l.html" (dict "o" $lab "k" "subtitle") -}}
+{{- $siteDesc := partial "l.html" (dict "o" $lab "k" "intro") -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $title := "" -}}
+{{- if .IsHome }}{{ $title = printf "%s — %s" $lab.name_en $subtitle }}
+{{- else if $is404 }}{{ $title = printf "%s · %s" (T "not_found_title") $lab.name_en }}
+{{- else }}{{ $title = printf "%s · %s" .Title $lab.name_en }}{{ end -}}
+{{- $desc := or .Description (truncate 180 $siteDesc) -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if or (ne hugo.Environment "production") $is404 }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+{{- if not $is404 }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Site.Params.htmlLang }}" href="{{ .Permalink }}">
+{{- if eq .Lang "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ $lab.name_en }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ site.Params.ogLocale }}">
+<meta property="og:image" content="{{ site.Params.ogImage | absURL }}">
+<meta property="og:image:width" content="{{ site.Params.ogImageWidth }}">
+<meta property="og:image:height" content="{{ site.Params.ogImageHeight }}">
+<meta property="og:image:alt" content="{{ $lab.name_en }} — {{ $lab.subtitle_en }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}
+<meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1620" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{{- with site.GetPage "/news" }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ $lab.name_en }} — {{ T "home_news" }}" href="{{ .RelPermalink }}">
+{{- end }}{{ end }}
+{{- $css := resources.Get "css/main.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $theme := resources.Get "js/theme.js" | minify | fingerprint "sha256" }}
+<script src="{{ $theme.RelPermalink }}" integrity="{{ $theme.Data.Integrity }}"></script>
+{{- $js := resources.Get "js/main.js" | minify | fingerprint "sha256" }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- if .IsHome }}
+{{- $ld := dict "@context" "https://schema.org" "@type" "ResearchOrganization" "name" $lab.name_en "description" $siteDesc "url" site.Home.Permalink "foundingDate" (time.Format "2006-01-02" $lab.established) "founder" (dict "@type" "Person" "name" $lab.founder) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}

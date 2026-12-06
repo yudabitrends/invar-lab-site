@@ -1,0 +1,45 @@
+# Build output — never commit; CI keeps artifacts
+/public/
+/build/
+/resources/_gen/
+.hugo_build.lock
+hugo_stats.json
+
+# Node / Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/.playwright/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Generated QA evidence (kept as CI artifacts, not in Git)
+/reports/screenshots/
+/reports/logs/
+
+# Secrets and local environment — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.wrangler/
+.edgeone/
+.dev.vars
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Local Claude Code tooling
+.claude/

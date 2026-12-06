@@ -1,0 +1,23 @@
+{{- $lab := hugo.Data.lab -}}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-wordmark"><span class="brand-invar">INVAR</span> <span class="brand-lab">Lab</span></p>
+      <p class="footer-subtitle">{{ partial "l.html" (dict "o" $lab "k" "subtitle") }}</p>
+      <p class="footer-meta">{{ partial "l.html" (dict "o" $lab "k" "organization_type") }} · {{ T "fact_established" }} {{ time.Format ":date_long" $lab.established }}</p>
+    </div>
+    <nav class="footer-nav" aria-label="{{ T "footer_nav" }}">
+      <ul>
+        {{- range site.Menus.main }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- end }}
+        {{- range site.Menus.footer }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    {{- if and $lab.cn_mirror_enabled $lab.cn_host (ne .Kind "404") }}
+    <p class="footer-mirror"><a href="https://{{ $lab.cn_host }}{{ .RelPermalink }}">{{ T "footer_china_access" }}</a></p>
+    {{- end }}
+  </div>
+</footer>

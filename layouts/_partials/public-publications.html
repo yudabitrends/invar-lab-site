@@ -1,0 +1,9 @@
+{{- /* Returns publication records that may be rendered:
+       public: true AND status is not under_review. Sorted by year, newest first. */ -}}
+{{- $out := slice -}}
+{{- range (hugo.Data.publications | default slice) -}}
+  {{- if and .public (ne .status "under_review") -}}
+    {{- $out = $out | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $out "year" "desc") -}}

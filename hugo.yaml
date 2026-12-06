@@ -1,0 +1,87 @@
+# INVAR Lab — Hugo site configuration
+# Brand values live in data/lab.yaml (single source of truth); do not hardcode them here.
+baseURL: https://www.invarlab.com/
+title: INVAR Lab
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: false
+# No /en/ alias page: its meta-refresh uses the absolute primary host and would
+# bounce China-mirror visitors to the international site.
+disableDefaultLanguageRedirect: true
+disableHugoGeneratorInject: true
+timeZone: UTC
+enableRobotsTXT: true
+enableGitInfo: false
+disableKinds: [taxonomy, term]
+# Root-relative links everywhere so the China mirror never bounces visitors
+# back to the primary host. Canonical / hreflang / OG use absolute permalinks.
+relativeURLs: false
+canonifyURLs: false
+
+outputs:
+  home: [html]
+  section: [html]
+  page: [html]
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+  highlight:
+    noClasses: false
+
+sitemap:
+  changeFreq: ""
+  priority: -1
+
+languages:
+  en:
+    contentDir: content/en
+    label: English
+    locale: en
+    weight: 1
+    title: INVAR Lab
+    params:
+      htmlLang: en
+      ogLocale: en_US
+    menus:
+      main:
+        - { name: About, pageRef: /about, weight: 10 }
+        - { name: Research, pageRef: /research, weight: 20 }
+        - { name: Programs, pageRef: /programs, weight: 30 }
+        - { name: People, pageRef: /people, weight: 40 }
+        - { name: Publications, pageRef: /publications, weight: 50 }
+        - { name: Join, pageRef: /join, weight: 60 }
+      footer:
+        - { name: Projects, pageRef: /projects, weight: 10 }
+        - { name: Resources, pageRef: /resources, weight: 20 }
+        - { name: News, pageRef: /news, weight: 30 }
+        - { name: Contact, pageRef: /contact, weight: 40 }
+        - { name: Privacy, pageRef: /privacy, weight: 50 }
+  zh:
+    contentDir: content/zh
+    label: 中文
+    locale: zh-CN
+    weight: 2
+    title: INVAR Lab
+    params:
+      htmlLang: zh-CN
+      ogLocale: zh_CN
+    menus:
+      main:
+        - { name: 关于, pageRef: /about, weight: 10 }
+        - { name: 研究, pageRef: /research, weight: 20 }
+        - { name: 研究计划, pageRef: /programs, weight: 30 }
+        - { name: 成员, pageRef: /people, weight: 40 }
+        - { name: 论文, pageRef: /publications, weight: 50 }
+        - { name: 加入, pageRef: /join, weight: 60 }
+      footer:
+        - { name: 项目, pageRef: /projects, weight: 10 }
+        - { name: 资源, pageRef: /resources, weight: 20 }
+        - { name: 动态, pageRef: /news, weight: 30 }
+        - { name: 联系, pageRef: /contact, weight: 40 }
+        - { name: 隐私, pageRef: /privacy, weight: 50 }
+
+params:
+  ogImage: /img/og.png
+  ogImageWidth: 1200
+  ogImageHeight: 630

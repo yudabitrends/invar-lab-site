@@ -1,0 +1,115 @@
+{{ define "main" }}
+{{- $lab := hugo.Data.lab -}}
+{{- $research := hugo.Data.research -}}
+<section class="hero">
+  <div class="container hero-inner">
+    {{ partial "motif.html" . }}
+    <h1 class="wordmark">
+      <span class="wordmark-name"><span class="brand-invar">INVAR</span> <span class="brand-lab">Lab</span></span>
+      <span class="wordmark-rule" aria-hidden="true"></span>
+      <span class="wordmark-sub">{{ partial "l.html" (dict "o" $lab "k" "subtitle") }}</span>
+    </h1>
+    <p class="hero-tagline">{{ partial "l.html" (dict "o" $lab "k" "tagline") }}</p>
+    <p class="hero-desc">{{ partial "l.html" (dict "o" $lab "k" "description") }}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="mission-h">
+  <div class="container narrow">
+    <h2 id="mission-h" class="eyebrow">{{ T "home_mission" }}</h2>
+    <p class="mission">{{ partial "l.html" (dict "o" $lab "k" "intro") }}</p>
+    {{- with .Content }}
+    <div class="prose">{{ . }}</div>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="foundations-h">
+  <div class="container">
+    <h2 id="foundations-h">{{ T "home_foundations" }}</h2>
+    <ul class="card-grid cols-3">
+      {{- range $research.foundations }}
+      <li class="card">
+        <h3>{{ partial "l.html" (dict "o" . "k" "title") }}</h3>
+        <p>{{ partial "l.html" (dict "o" . "k" "summary") }}</p>
+        <ul class="tag-list" aria-label="{{ T "topics" }}">
+          {{- range (partial "l.html" (dict "o" . "k" "topics")) }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+      </li>
+      {{- end }}
+    </ul>
+    {{- with site.GetPage "/research" }}
+    <p class="more"><a href="{{ .RelPermalink }}">{{ T "home_research_link" }} <span aria-hidden="true">→</span></a></p>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="directions-h">
+  <div class="container">
+    <h2 id="directions-h">{{ T "home_directions" }}</h2>
+    <p class="section-lead">{{ T "home_directions_lead" }}</p>
+    <ul class="direction-list">
+      {{- range $research.directions }}
+      <li>
+        <h3>{{ partial "l.html" (dict "o" . "k" "title") }}</h3>
+        <p>{{ partial "l.html" (dict "o" . "k" "math") }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{- $featured := where hugo.Data.programs "featured" true }}
+{{- with $featured }}
+<section class="section section-alt" aria-labelledby="focus-h">
+  <div class="container">
+    <h2 id="focus-h">{{ T "home_focus" }}</h2>
+    {{- range . }}
+    {{- $p := site.GetPage (printf "/programs/%s" .id) }}
+    <article class="focus">
+      <header class="focus-header">
+        <h3>{{ with $p }}<a href="{{ .RelPermalink }}">{{ end }}{{ partial "l.html" (dict "o" . "k" "title") }}{{ with $p }}</a>{{ end }}</h3>
+        {{ partial "status.html" .status }}
+      </header>
+      <p>{{ partial "l.html" (dict "o" . "k" "summary") }}</p>
+    </article>
+    {{- end }}
+    {{- with site.GetPage "/programs" }}
+    <p class="more"><a href="{{ .RelPermalink }}">{{ T "home_all_programs" }} <span aria-hidden="true">→</span></a></p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- with site.GetPage "/news" }}
+{{- $newsHome := . }}
+{{- with first 3 .RegularPages.ByDate.Reverse }}
+<section class="section" aria-labelledby="news-h">
+  <div class="container">
+    <h2 id="news-h">{{ T "home_news" }}</h2>
+    <ul class="news-list">
+      {{- range . }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ul>
+    <p class="more"><a href="{{ $newsHome.RelPermalink }}">{{ T "home_all_news" }} <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+{{- end }}
+{{- end }}
+
+{{- with site.GetPage "/join" }}
+<section class="section cta" aria-labelledby="join-h">
+  <div class="container narrow">
+    <h2 id="join-h">{{ T "home_join_title" }}</h2>
+    <p>{{ T "home_join_text" }}</p>
+    <p><a class="button" href="{{ .RelPermalink }}">{{ T "home_join_cta" }}</a></p>
+  </div>
+</section>
+{{- end }}
+{{ end }}

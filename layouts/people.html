@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{- $people := where (hugo.Data.people | default slice) "public" true -}}
+<article class="container narrow page">
+  {{ partial "page-header.html" . }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- range $group := slice (dict "role" "founder" "label" "people_founder") (dict "role" "member" "label" "people_members") (dict "role" "collaborator" "label" "people_collaborators") (dict "role" "alumni" "label" "people_alumni") }}
+  {{- with where $people "role" $group.role }}
+  <section class="block" aria-labelledby="people-{{ $group.role }}-h">
+    <h2 id="people-{{ $group.role }}-h">{{ T $group.label }}</h2>
+    <ul class="people-list">
+      {{- range . }}
+      <li class="person" id="{{ .id }}">
+        {{- with .photo }}
+        <img class="person-photo" src="{{ . }}" alt="" width="96" height="96" loading="lazy">
+        {{- end }}
+        <div class="person-body">
+          <h3>{{ .name }}{{ with .name_zh }}{{ if eq site.Language.Lang "zh" }}（{{ . }}）{{ end }}{{ end }}</h3>
+          {{- with partial "l.html" (dict "o" . "k" "position") }}
+          <p class="person-position">{{ . }}</p>
+          {{- end }}
+          {{- with partial "l.html" (dict "o" . "k" "interests") }}
+          <p class="person-interests"><span class="label">{{ T "research_interests" }}{{ if eq site.Language.Lang "zh" }}：{{ else }}: {{ end }}</span>{{ delimit . (cond (eq site.Language.Lang "zh") "、" ", ") }}</p>
+          {{- end }}
+          {{- if or .homepage .orcid }}
+          <ul class="person-links">
+            {{- with .homepage }}<li><a href="{{ . }}" rel="noopener">{{ T "homepage" }}</a></li>{{ end }}
+            {{- with .orcid }}<li><a href="https://orcid.org/{{ . }}" rel="noopener">ORCID</a></li>{{ end }}
+          </ul>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  {{- end }}
+
+  <p class="note">{{ T "people_note" }}</p>
+</article>
+{{ end }}

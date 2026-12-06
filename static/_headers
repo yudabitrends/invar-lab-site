@@ -1,0 +1,29 @@
+# HTTP headers for Cloudflare Pages (pure hosting configuration; not served as a page).
+# Keep in sync with static/edgeone.json, which carries the same policy for EdgeOne.
+# The local QA server (scripts/serve-public.mjs) applies this file too, so the
+# browser tests run under the same Content-Security-Policy as production.
+#
+# HSTS is deliberately absent until HTTPS has been stable on every hostname
+# (see docs/DNS-TLS.md). Do not add includeSubDomains or preload before then.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+
+# Fingerprinted assets: the file name changes whenever the content changes.
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Must always reflect the current release.
+/release.json
+  Cache-Control: no-cache
+
+# Platform preview hostnames must not be indexed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,7 @@
+# SHA-256 of the official Hugo release archives for the version in .hugo-version.
+# Source: https://github.com/gohugoio/hugo/releases/download/v0.171.1/hugo_0.171.1_checksums.txt
+# (recorded 2026-12-07). Update this file together with .hugo-version.
+# Note: since Hugo v0.170.0 there is no separate "extended" edition; the standard
+# edition includes WebP encoding.
+fafdf1a78bb49fcf477407e11cb5a4e746cb819aeb870e80253b9e3a6be3537f  hugo_0.171.1_linux-amd64.tar.gz
+5e53229dd0ef03b555647e2694d3e35b8c5abf494d5438f6fe031820201f58ae  hugo_0.171.1_windows-amd64.zip

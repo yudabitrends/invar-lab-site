@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="container narrow page">
+  {{ partial "page-header.html" . }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{ partial "catalog.html" (dict "items" hugo.Data.resources "empty" "resources_empty") }}
+</article>
+{{ end }}

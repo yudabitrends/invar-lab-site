@@ -1,0 +1,28 @@
+# Reviewed public members only. A record is rendered ONLY when public: true.
+# Never add placeholder members, stock photos, or unverified titles.
+# Fields:
+#   id            stable identifier
+#   name          display name (as the person writes it)
+#   name_zh       optional
+#   role          founder | member | collaborator | alumni
+#   position_en/_zh   current public position, exactly as the person approved it (null = not shown)
+#   photo         site-relative path under /img/people/, only with permission (null = no image)
+#   homepage      public homepage URL (null = not shown)
+#   orcid         ORCID iD, e.g. 0000-0000-0000-0000 (null = not shown)
+#   interests_en/_zh  list of research interests (empty = not shown)
+#   public        true only after the person agreed to be listed
+#   updated       date of last review (YYYY-MM-DD)
+
+- id: yuda-bi
+  name: Yuda Bi
+  name_zh: null
+  role: founder
+  position_en: null
+  position_zh: null
+  photo: null
+  homepage: null
+  orcid: null
+  interests_en: []
+  interests_zh: []
+  public: true
+  updated: 2026-12-07
