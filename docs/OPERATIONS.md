@@ -7,7 +7,7 @@
 | 频率 | 做什么 | 怎么做 |
 |---|---|---|
 | 每周 | 两个入口都能打开，版本一致 | 浏览器打开两个域名，再比较两边的 `/release.json` |
-| 每月 | 证书剩余有效期 | `python scripts/check-certs.py www.invarlab.com cn.invarlab.com` |
+| 每月 | 证书剩余有效期 | `python scripts/check-certs.py www.invarlab.org cn.invarlab.org` |
 | 每月 | 两个平台控制台里的域名绑定状态 | 站长登录控制台查看。共享域名模式下尤其重要 |
 | 每月 | 域名到期日和续费状态 | 站长在注册商处查看 |
 | 每季度 | 备份仓库和最近一次发布的产物 | 见下文“备份” |
@@ -17,17 +17,17 @@
 比较两边版本：
 
 ```bash
-curl -fsS https://www.invarlab.com/release.json
+curl -fsS https://www.invarlab.org/release.json
 ```
 
 ```bash
-curl -fsS https://cn.invarlab.com/release.json
+curl -fsS https://cn.invarlab.org/release.json
 ```
 
 逐文件比对两边与某次构建是否一致：
 
 ```bash
-python scripts/verify-live.py --manifest build/release-manifest.json --host www.invarlab.com --host cn.invarlab.com
+python scripts/verify-live.py --manifest build/release-manifest.json --host www.invarlab.org --host cn.invarlab.org
 ```
 
 这里的清单必须来自线上那个提交的构建。可以从对应发布的 `release-<sha>` 产物里取。
@@ -76,7 +76,7 @@ python scripts/verify-live.py --manifest build/release-manifest.json --host www.
 
 | 现象 | 先查什么 |
 |---|---|
-| 域名无法解析，或解析到意外的目标 | `dig +short www.invarlab.com CNAME`，对照 DNS 备份 |
+| 域名无法解析，或解析到意外的目标 | `dig +short www.invarlab.org CNAME`，对照 DNS 备份 |
 | 浏览器报证书错误 | `python scripts/check-certs.py <域名>`，再看平台控制台的证书状态 |
 | 能连上但返回 4xx 或 5xx | 平台控制台的部署状态和域名绑定状态 |
 | 两个入口内容不同 | 比较两边的 `/release.json`，运行 `verify-live.py` |
@@ -87,7 +87,7 @@ python scripts/verify-live.py --manifest build/release-manifest.json --host www.
 验证某个 CDN 节点的实际证书，可以在确认 IP 来源后使用：
 
 ```bash
-curl --resolve www.invarlab.com:443:<节点IP> https://www.invarlab.com/release.json
+curl --resolve www.invarlab.org:443:<节点IP> https://www.invarlab.org/release.json
 ```
 
 这条命令保留原始主机名和证书校验，但只能说明那一个节点的情况。
@@ -111,4 +111,4 @@ curl --resolve www.invarlab.com:443:<节点IP> https://www.invarlab.com/release.
 
 ## 搜索引擎
 
-首次上线并经站长确认后，再向 Google Search Console 和百度搜索资源平台提交 `https://www.invarlab.com/sitemap.xml`。验证所需的 TXT 记录由站长添加。站点不安装任何统计脚本。镜像域名的页面 canonical 都指向主域名，不单独提交。
+首次上线并经站长确认后，再向 Google Search Console 和百度搜索资源平台提交 `https://www.invarlab.org/sitemap.xml`。验证所需的 TXT 记录由站长添加。站点不安装任何统计脚本。镜像域名的页面 canonical 都指向主域名，不单独提交。

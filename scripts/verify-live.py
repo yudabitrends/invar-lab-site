@@ -2,7 +2,7 @@
 """Compare deployed hosts with a release manifest (post-deploy verification).
 
   verify-live.py --manifest build/release-manifest.json \
-      --host www.invarlab.com --host cn.invarlab.com [--report reports/live.json]
+      --host www.invarlab.org --host cn.invarlab.org [--report reports/live.json]
 
 For every host this checks, over HTTPS with normal certificate validation:
   - /release.json reports the same commit as the manifest

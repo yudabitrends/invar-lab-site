@@ -15,7 +15,7 @@
 | 5 | ICA 研究计划的状态 | 标为 Proposed | 首页“当前重点”栏目下显示 Proposed 标签。确认有进行中的工作后可改为 Active |
 | 6 | 名称 INVAR 的来源 | 没有可核实的资料，关于页没有写这一节 | 任务书要求的“名称来源”暂缺 |
 | 7 | `description_zh`“数学基础与科学发现” | Claude 直译，任务书没有给中文 | 显示在中文首页，待确认 |
-| 8 | 域名 | `invarlab.com` 暂定，未查询、未购买 | 若换域名，要改 `hugo.yaml`、`data/lab.yaml` 和 `tests/e2e/` 里写明主机名的断言 |
+| 8 | 域名与原计划不同 | 站长在 Cloudflare Registrar 注册了 `invarlab.org`（2026-12-07 告知 Claude），DNS 由 Cloudflare 托管。任务书原定 `invarlab.com`、腾讯云注册、DNSPod 解析 | 站点配置、测试和文档已改为 `invarlab.org`。同一域名分线路的原方案依赖 DNSPod，现在不能直接执行。域名能否办理 ICP 备案未核实。见 `docs/DNS-TLS.md` |
 | 9 | 仓库可见性 | 站长 2026-12-07 决定公开。仓库是 `yudabitrends/invar-lab-site`，提交作者邮箱用 GitHub 的 noreply 地址 | 全部源码和内部文档（本文件、站长清单、状态记录）任何人可读。任务书原定先私有，这是站长确认后的变更 |
 
 ## 环境
@@ -40,7 +40,7 @@
 | 20 | 托管平台是否向页面注入脚本或设置 Cookie | 上线后用 `QA_BASE_URL=… npx playwright test` 和 `verify-live.py` 检查。隐私说明里“不设置 Cookie”一句要据此核对 |
 | 21 | 证书签发与续期 | 没有域名，无法测试。共享域名模式下的长期续期没有任何一方保证 |
 | 22 | 大陆与海外多地区可达性和性能 | 需要真实域名和大陆真实网络 |
-| 23 | 根域 `invarlab.com` 到 `www` 的跳转 | 未配置。DNSPod 的 URL 转发需要备案。方案待定 |
+| 23 | 根域 `invarlab.org` 到 `www` 的跳转 | 未配置。方案已定：用 Cloudflare 的 Bulk Redirects，步骤见 `docs/DNS-TLS.md`。没有实测 |
 | 24 | Firefox 和 Safari | 浏览器测试只跑了 Chromium |
 | 25 | 人工可访问性复核 | 读屏软件、200% 和 400% 缩放、真机触摸都没有做。自动扫描通过不代表符合 WCAG 2.2 AA |
 | 26 | 截图只目检了 18 张中的 5 张 | 其余 13 张没有逐张看 |
@@ -53,5 +53,5 @@
 | 28 | 发布只能手动触发 | 有意为之。至少一次演练和一次正式发布确认成功后，再考虑自动发布 |
 | 29 | 两家平台的发布不是原子操作 | 一边成功一边失败时，两边版本会暂时不同。工作流会标记失败，处理方法见 `docs/DEPLOYMENT.md` |
 | 30 | 中文标题用无衬线字体 | Windows 自带的中文衬线字体在标题字号下效果不好，站点又不分发字体文件 |
-| 31 | 测试里写明了主机名 `www.invarlab.com` | canonical、hreflang、robots 的断言需要完整地址。换域名时一并修改 |
+| 31 | 测试里写明了主机名 `www.invarlab.org` | canonical、hreflang、robots 的断言需要完整地址。换域名时一并修改 |
 | 32 | RSS 条目链接指向主域名 | RSS 要求绝对地址。镜像域名上的订阅源也指向主站 |

@@ -17,9 +17,9 @@ founder: Yuda Bi
 established: 2026-12-06
 
 # Hosting (non-secret)
-domain: invarlab.com          # tentative until the owner confirms the purchase
-primary_host: www.invarlab.com
-cn_host: cn.invarlab.com
+domain: invarlab.org          # registered by the owner at Cloudflare Registrar, 2026-12
+primary_host: www.invarlab.org
+cn_host: cn.invarlab.org
 cn_mirror_enabled: false      # set true only after cn host passes real HTTPS verification
 repo: invar-lab-site
 prod_branch: main

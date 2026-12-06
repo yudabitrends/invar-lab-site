@@ -24,23 +24,23 @@
 |---|---|---|---|
 | B1 | 准备 GitHub 账号，开启两步验证，保存恢复码 | github.com → Settings → Password and authentication | 用户名或组织名 |
 | B2 | 新建仓库 `invar-lab-site`，不要勾选自动生成 README。已完成：`yudabitrends/invar-lab-site`，公开 | github.com → New repository | 仓库地址 |
-| B3 | 注册 Cloudflare 账号，开启两步验证 | dash.cloudflare.com | 已完成 |
+| B3 | 注册 Cloudflare 账号，开启两步验证。账号已注册；两步验证是否开启未确认 | dash.cloudflare.com | 已完成 |
 | B4 | 注册腾讯云账号并完成实名认证，开启两步验证 | cloud.tencent.com | 已完成 |
 
 站长 2026-12-07 决定仓库公开。原因：GitHub 免费账号只能在公开仓库里使用 `production` 环境（E3 到 E5）。若以后改回私有，先看 `KNOWN_ISSUES.md` 第 13 项。
 
-## C. 域名（费用：未确认，`.com` 首年和续费价格以注册商报价为准）
+## C. 域名（费用：站长已支付，金额未告知 Claude；续费价格以 Cloudflare 报价为准）
 
 | # | 做什么 | 具体位置 | 回复给 Claude |
 |---|---|---|---|
-| C1 | 查 `invarlab.com` 能否注册，以及首年价和续费价。备选：`invar-lab.com`、`invarresearch.com`、`invarlab.org` | 腾讯云 → 域名注册 | 选定的域名 |
-| C2 | 购买并完成域名实名 | 同上 | 已购买 |
-| C3 | 确认域名的 DNS 由 DNSPod 托管，NS 已生效 | DNSPod 控制台 → 我的域名 | 已生效 |
-| C4 | 导出当前全部 DNS 记录并保存 | DNSPod → 域名 → 导出 | 已保存 |
+| C1 | 选定并注册域名。已完成：站长在 Cloudflare Registrar 注册了 `invarlab.org`（2026-12-07 告知 Claude） | Cloudflare 控制台 → Domain Registration | 选定的域名 |
+| C2 | 确认域名的 DNS 由 Cloudflare 托管。已完成：公共 DNS 查询到的 NS 是 `dawn.ns.cloudflare.com` 和 `ricardo.ns.cloudflare.com` | Cloudflare 控制台 → 域名 → DNS | 已生效 |
+| C3 | 开启域名自动续费，确认注册邮箱能收到邮件 | Cloudflare 控制台 → Domain Registration → Manage | 已确认 |
+| C4 | 每次改动 DNS 之前，导出当前全部记录并保存 | 域名 → DNS → Records → Import and Export | 已保存 |
 
-不要为了用 Cloudflare Pages 把域名的 NS 改到 Cloudflare。
+任务书原定在腾讯云注册 `invarlab.com` 并由 DNSPod 托管 DNS。现在域名和 DNS 都在 Cloudflare，后果见 `docs/DNS-TLS.md` 的“基本安排”。
 
-如果最终域名不是 `invarlab.com`，告诉 Claude。需要同步修改 `hugo.yaml`、`data/lab.yaml` 和测试里的主机名。
+在 Cloudflare Registrar 注册的域名只能使用 Cloudflare 的域名服务器，不能改到 DNSPod。
 
 ## D. 两个托管项目（费用：免费额度内；额度上限未确认）
 
@@ -87,13 +87,13 @@ D1 如果找不到 Direct Upload 入口，先停下告诉 Claude。D4 没有备�
 
 | # | 做什么 | 具体位置 | 回复给 Claude |
 |---|---|---|---|
-| G1 | 在 Cloudflare Pages 项目里添加自定义域名 `www.invarlab.com` | 项目 → Custom domains | 控制台给出的 CNAME 目标 |
-| G2 | 在 DNSPod 添加 `www` 的 CNAME，线路选默认 | DNSPod → 域名 → 添加记录 | 已添加 |
-| G3 | 在 EdgeOne Pages 项目里添加自定义域名 `cn.invarlab.com` | 项目 → 域名管理 | 控制台给出的 CNAME 目标和验证记录 |
-| G4 | 在 DNSPod 添加 `cn` 的 CNAME 和控制台要求的验证记录 | 同 G2 | 已添加 |
+| G1 | 在 Cloudflare Pages 项目里添加自定义域名 `www.invarlab.org` | 项目 → Custom domains → Set up a custom domain | 页面显示的状态 |
+| G2 | 按页面提示确认 DNS 记录。域名在同一个 Cloudflare 账号下，CNAME 由 Cloudflare 自动添加，不要自己手动加 | 同上 | 已激活 |
+| G3 | 在 EdgeOne Pages 项目里添加自定义域名 `cn.invarlab.org` | 项目 → 域名管理 | 控制台给出的 CNAME 目标和验证记录 |
+| G4 | 在 Cloudflare DNS 添加 `cn` 的 CNAME 和控制台要求的验证记录，代理状态选 **DNS only**（灰色云朵） | 域名 → DNS → Records | 已添加 |
 | G5 | 等两边证书签发，浏览器打开两个 `https://` 地址确认 | 浏览器 | 是否正常 |
 | G6 | 在 `production` 环境里添加变量 `PRIMARY_HOST` 和 `CN_HOST` | 同 E5 | 已添加 |
-| G7 | 用大陆的网络测试 `https://cn.invarlab.com/`，最好换几个运营商 | 手机流量、家庭宽带，或 ITDOG、BOCE | 各网络下的结果 |
+| G7 | 用大陆的网络测试 `https://cn.invarlab.org/`，最好换几个运营商 | 手机流量、家庭宽带，或 ITDOG、BOCE | 各网络下的结果 |
 
 G 部分通过后，告诉 Claude 开启页脚的“中国大陆访问入口”链接，然后做一次正式发布。
 
@@ -101,9 +101,9 @@ G 部分通过后，告诉 Claude 开启页脚的“中国大陆访问入口”�
 
 | 事项 | 说明 |
 |---|---|
-| 根域 `invarlab.com` 跳转到 `www` | 取决于托管商是否支持，见 `docs/DNS-TLS.md` |
-| 同一域名分线路 | 可选，高风险，需要单独批准 |
+| 根域 `invarlab.org` 跳转到 `www` | 用 Cloudflare 的 Bulk Redirects，步骤见 `docs/DNS-TLS.md`。`www` 生效后再做 |
+| 同一域名分线路 | 可选，高风险，需要单独批准。DNS 在 Cloudflare 时原方案不能直接执行 |
 | 邮箱 | 本次不要求。配置前先确认 MX、SPF、DKIM、DMARC |
 | 向搜索引擎提交站点地图 | 正式上线并确认内容后 |
-| ICP 备案 | 需要先确认与团队真实性质相符的备案主体 |
+| ICP 备案 | 需要先确认与团队真实性质相符的备案主体，以及在 Cloudflare 注册的域名能否备案 |
 | 证书到期自动提醒 | 需要你同意后添加一个定时工作流 |

@@ -33,7 +33,7 @@ class AllowedContent(unittest.TestCase):
         self.assertEqual(rules('<a href="https://arxiv.org/abs/2401.00001" rel="noopener">arXiv</a>'), [])
 
     def test_mailto_and_fragment_links_are_allowed(self):
-        self.assertEqual(rules('<a href="mailto:someone@invarlab.com">mail</a><a href="#main">skip</a>'), [])
+        self.assertEqual(rules('<a href="mailto:someone@invarlab.org">mail</a><a href="#main">skip</a>'), [])
 
     def test_local_resources_are_allowed(self):
         html = (
@@ -47,15 +47,15 @@ class AllowedContent(unittest.TestCase):
 
     def test_absolute_metadata_is_allowed(self):
         head = (
-            '<link rel="canonical" href="https://www.invarlab.com/research/">'
-            '<link rel="alternate" hreflang="zh-CN" href="https://www.invarlab.com/zh/research/">'
-            '<meta property="og:image" content="https://www.invarlab.com/img/og.png">'
-            '<meta property="og:url" content="https://www.invarlab.com/research/">'
+            '<link rel="canonical" href="https://www.invarlab.org/research/">'
+            '<link rel="alternate" hreflang="zh-CN" href="https://www.invarlab.org/zh/research/">'
+            '<meta property="og:image" content="https://www.invarlab.org/img/og.png">'
+            '<meta property="og:url" content="https://www.invarlab.org/research/">'
         )
         self.assertEqual(rules(head), [])
 
     def test_json_ld_may_contain_urls(self):
-        html = '<script type="application/ld+json">{"@context":"https://schema.org","url":"https://www.invarlab.com/"}</script>'
+        html = '<script type="application/ld+json">{"@context":"https://schema.org","url":"https://www.invarlab.org/"}</script>'
         self.assertEqual(rules(html), [])
 
     def test_inline_script_without_network_use_is_allowed(self):
@@ -86,7 +86,7 @@ class RejectedContent(unittest.TestCase):
 
     def test_absolute_resource_on_own_host_is_rejected(self):
         # would make the China mirror load from the international host
-        self.assertIn("external-resource", rules('<img src="https://www.invarlab.com/img/a.png" alt="">'))
+        self.assertIn("external-resource", rules('<img src="https://www.invarlab.org/img/a.png" alt="">'))
 
     def test_external_iframe(self):
         self.assertIn("external-resource", rules('<iframe src="https://www.youtube.com/embed/abc"></iframe>'))
@@ -97,7 +97,7 @@ class RejectedContent(unittest.TestCase):
 
     def test_insecure_link_and_metadata(self):
         self.assertIn("insecure-link", rules('<a href="http://example.net/">plain http</a>'))
-        self.assertIn("insecure-metadata", rules('<link rel="canonical" href="http://www.invarlab.com/">'))
+        self.assertIn("insecure-metadata", rules('<link rel="canonical" href="http://www.invarlab.org/">'))
 
     def test_css_import_and_url_in_style_element(self):
         self.assertIn("external-css", rules('<style>@import url("https://fonts.googleapis.com/css?family=A");</style>'))
@@ -131,8 +131,8 @@ class RejectedContent(unittest.TestCase):
     def test_tracking_attributes_forms_and_redirects(self):
         self.assertIn("tracking-attribute", rules('<a href="/x/" ping="https://example.net/t">x</a>'))
         self.assertIn("form-not-allowed", rules('<form action="https://example.net/submit"><input name="q"></form>'))
-        self.assertIn("cross-origin-redirect", rules('<meta http-equiv="refresh" content="0; url=https://www.invarlab.com/">'))
-        self.assertIn("external-base", rules('<base href="https://www.invarlab.com/">'))
+        self.assertIn("cross-origin-redirect", rules('<meta http-equiv="refresh" content="0; url=https://www.invarlab.org/">'))
+        self.assertIn("external-base", rules('<base href="https://www.invarlab.org/">'))
 
     def test_relative_og_image_is_rejected(self):
         self.assertIn("metadata-url", rules('<meta property="og:image" content="/img/og.png">'))

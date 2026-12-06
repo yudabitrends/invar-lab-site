@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Report TLS certificate expiry for the site's hostnames. Needs no credentials.
 
-  check-certs.py www.invarlab.com cn.invarlab.com [--warn-days 30] [--fail-days 15]
+  check-certs.py www.invarlab.org cn.invarlab.org [--warn-days 30] [--fail-days 15]
 
 Connects to port 443 with normal certificate validation (never disabled) and
 prints issuer and days remaining. Intended for the monthly check and for an

@@ -23,7 +23,7 @@ npx playwright test
 对已部署的站点运行同一套浏览器测试：
 
 ```bash
-QA_BASE_URL=https://www.invarlab.com npx playwright test
+QA_BASE_URL=https://www.invarlab.org npx playwright test
 ```
 
 ## 本地实测结果
@@ -32,6 +32,7 @@ QA_BASE_URL=https://www.invarlab.com npx playwright test
 - 环境：Windows 11，Git Bash；Hugo 0.171.1，Node.js 26.14.0，Python 3.12.15，Playwright 1.65.2（Chromium），axe-core/playwright 4.14.1
 - 代码状态：第 1 到 12 项在提交前测得，当时 `release.json` 中 `commit` 为 `uncommitted`，产物 50 个文件，314,774 字节，目录哈希 `7c100309b620331a27d363d29dee03c2e8f48d33018783736f742cfcde3ba071`
 - 提交 `539f57b` 之后重新构建：50 个文件，314,828 字节，目录哈希 `702e9b1b301b1ee0ee4f2a8b5fee6e7c3ad8c57fc04e9f63087cedeb89ee69be`。差别只在 `release.json` 里写入了提交号
+- 2026-12-07 域名由 `invarlab.com` 改为 `invarlab.org` 之后重新运行了第 1、3 到 7、11 项：单元测试 44 项通过；`bash scripts/build.sh` 返回 0，50 个文件；浏览器测试 244 项中 241 项通过、3 项按设计跳过。下表“实测”一栏的其余数字仍是改域名之前测得的
 
 | # | 项目 | 命令或方法 | 预期 | 实测 | 状态 |
 |---|---|---|---|---|---|
@@ -121,13 +122,13 @@ QA_BASE_URL=https://www.invarlab.com npx playwright test
 
 | 项目 | 方法 | 标准 |
 |---|---|---|
-| 两个域名 HTTPS 有效 | `python scripts/check-certs.py www.invarlab.com cn.invarlab.com` | 证书有效且与主机名匹配 |
+| 两个域名 HTTPS 有效 | `python scripts/check-certs.py www.invarlab.org cn.invarlab.org` | 证书有效且与主机名匹配 |
 | 两边内容一致 | `python scripts/verify-live.py --manifest … --host … --host …` | 两边 `release.json` 的 commit 相同，文件哈希与构建一致。若平台改写了 HTML，要在报告里说明 |
 | 线上无第三方请求 | `QA_BASE_URL=https://… npx playwright test` | 与本地相同的测试全部通过。重点看托管平台有没有注入脚本 |
 | 真实 404 | 上一条已包含 | 返回 404，不是 200 |
 | 大陆可达性 | ITDOG、BOCE 等多地探针，尽量覆盖北京、上海、广州的电信、联通、移动 | 记录每个探针的结果，包括超时和失败。不能用海外代理代替 |
 | 海外可达性 | WebPageTest 等，至少美国和欧洲 | 同上 |
 | 性能 | 无缓存、移动网络条件 | 大陆首页完全加载 3 秒内，海外 2 秒内。同时记录 TTFB、LCP、总传输量、p50 和 p95，样本不足时注明 |
-| 根域跳转 | `curl -I https://invarlab.com/research/?a=1` | 301 或 308 到 `https://www.invarlab.com/research/?a=1` |
+| 根域跳转 | `curl -I https://invarlab.org/research/?a=1` | 301 或 308 到 `https://www.invarlab.org/research/?a=1` |
 
 每条结果都要写明日期、工具、探针地区、运营商、测试地址、HTTP 与 TLS 状态。第三方测速的单次结果不是服务承诺。大陆真实网络的测试需要站长协助。

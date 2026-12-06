@@ -61,12 +61,12 @@ class CheckLinks(unittest.TestCase):
             self.assertEqual(links.main([tmp]), 0)
 
     def test_absolute_link_to_own_host_is_rejected(self):
-        with site({"index.html": PAGE.format('<a href="https://www.invarlab.com/">home</a>')}) as tmp:
+        with site({"index.html": PAGE.format('<a href="https://www.invarlab.org/">home</a>')}) as tmp:
             self.assertEqual(links.main([tmp]), 1)
 
     def test_sitemap_entries_must_exist(self):
-        good = '<urlset><url><loc>https://www.invarlab.com/</loc></url></urlset>'
-        bad = '<urlset><url><loc>https://www.invarlab.com/ghost/</loc></url></urlset>'
+        good = '<urlset><url><loc>https://www.invarlab.org/</loc></url></urlset>'
+        bad = '<urlset><url><loc>https://www.invarlab.org/ghost/</loc></url></urlset>'
         with site({"index.html": PAGE.format(""), "sitemap.xml": good}) as tmp:
             self.assertEqual(links.main([tmp]), 0)
         with site({"index.html": PAGE.format(""), "sitemap.xml": bad}) as tmp:

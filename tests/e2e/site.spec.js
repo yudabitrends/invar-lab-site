@@ -24,7 +24,7 @@ test('unknown URLs return a real HTTP 404 with a helpful page', async ({ page, r
 test('robots.txt, sitemap, RSS and release.json are served', async ({ request }) => {
   const robots = await request.get('/robots.txt');
   expect(robots.status()).toBe(200);
-  expect(await robots.text()).toContain('Sitemap: https://www.invarlab.com/sitemap.xml');
+  expect(await robots.text()).toContain('Sitemap: https://www.invarlab.org/sitemap.xml');
 
   const index = await request.get('/sitemap.xml');
   expect(index.status()).toBe(200);
@@ -75,10 +75,10 @@ test('security headers from _headers are applied, including a strict CSP', async
 
 test('canonical and hreflang point at the primary host while links stay relative', async ({ page }) => {
   await page.goto('/zh/research/');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.invarlab.com/zh/research/');
-  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', 'https://www.invarlab.com/research/');
-  await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute('href', 'https://www.invarlab.com/zh/research/');
-  await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', 'https://www.invarlab.com/research/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.invarlab.org/zh/research/');
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', 'https://www.invarlab.org/research/');
+  await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute('href', 'https://www.invarlab.org/zh/research/');
+  await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', 'https://www.invarlab.org/research/');
   const absolute = await page.locator('a[href^="http"], img[src^="http"], script[src^="http"], link[rel="stylesheet"][href^="http"]').count();
   expect(absolute, 'no absolute URLs in links or resources').toBe(0);
 });

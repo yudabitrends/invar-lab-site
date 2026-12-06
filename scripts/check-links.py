@@ -169,11 +169,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("root", type=Path, help="built site directory, e.g. public")
     ap.add_argument("--site-host", action="append", default=[],
-                    help="host name(s) of this site; default www.invarlab.com, cn.invarlab.com, invarlab.com")
+                    help="host name(s) of this site; default www.invarlab.org, cn.invarlab.org, invarlab.org")
     ap.add_argument("--external", action="store_true", help="also request external links (warnings only)")
     ap.add_argument("--timeout", type=float, default=15.0)
     args = ap.parse_args(argv)
-    hosts = {h.lower() for h in args.site_host} or {"www.invarlab.com", "cn.invarlab.com", "invarlab.com"}
+    hosts = {h.lower() for h in args.site_host} or {"www.invarlab.org", "cn.invarlab.org", "invarlab.org"}
     try:
         broken, external, checked, page_count = check_tree(args.root, hosts)
     except Exception as exc:

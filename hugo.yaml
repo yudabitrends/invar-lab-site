@@ -1,6 +1,6 @@
 # INVAR Lab — Hugo site configuration
 # Brand values live in data/lab.yaml (single source of truth); do not hardcode them here.
-baseURL: https://www.invarlab.com/
+baseURL: https://www.invarlab.org/
 title: INVAR Lab
 defaultContentLanguage: en
 defaultContentLanguageInSubdir: false

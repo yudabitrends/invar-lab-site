@@ -13,7 +13,7 @@
 | P0 | 本地初始化 | PASS | 工具已安装并锁定版本，仓库结构建好 |
 | P1 | 品牌与内容 | PASS（待站长审核） | 页面、数据、wordmark 完成。内容需站长按 `docs/CONTENT_REVIEW.md` 确认 |
 | P2 | 构建与 QA | PASS | 构建、检查脚本、浏览器测试全部通过。GitHub 上的 CI 首次运行通过 |
-| P3 | 账号与发布准备 | 进行中 | GitHub 仓库已建并推送。当前只走 GitHub 加 Cloudflare、使用 `*.pages.dev` 地址的路线。Cloudflare 项目和密钥待站长操作。域名和腾讯云暂缓 |
+| P3 | 账号与发布准备 | 进行中 | GitHub 仓库已建并推送。当前只走 GitHub 加 Cloudflare 的路线。域名 `invarlab.org` 已注册。Cloudflare Pages 项目、域名绑定和密钥待站长操作。腾讯云暂缓 |
 | P4 | 双入口上线 | BLOCKED | 依赖 P3 |
 | P5 | 共享域名（可选） | NOT RUN | 依赖 P4，且需站长单独批准 |
 | P6 | 长期维护 | 部分完成 | 文档和无密钥诊断脚本已写好。线上检查要等上线后 |
@@ -84,7 +84,7 @@
 | 安全响应头配置 | PASS（本地） | `static/_headers`、`static/edgeone.json`。本地测试在同一 CSP 下通过。平台上是否生效未验证 |
 | 站长操作说明 | PASS | `OWNER_CHECKLIST.md`、`docs/DEPLOYMENT.md`、`docs/DNS-TLS.md` |
 | GitHub 账号与仓库 | PASS | `yudabitrends/invar-lab-site`，公开。公开是站长 2026-12-07 的决定，原因见 `KNOWN_ISSUES.md` 第 9、13 项 |
-| 域名购买与实名 | BLOCKED | 站长 |
+| 域名 | PASS | 站长在 Cloudflare Registrar 注册了 `invarlab.org`（2026-12-07 告知 Claude）。用 `nslookup -type=NS invarlab.org 1.1.1.1` 查到 NS 为 Cloudflare。`www` 和根域还没有解析记录 |
 | Cloudflare 账号与 Pages 项目 | BLOCKED | 站长。下一步 |
 | 腾讯云账号与 EdgeOne Pages 项目 | BLOCKED | 站长。暂缓 |
 | GitHub `production` 环境的密钥与变量 | BLOCKED | 站长 |
@@ -110,8 +110,10 @@ NOT RUN。可选项，高风险。预演步骤和回退方案见 `docs/DNS-TLS.m
 
 ## 下一步
 
-1. 站长新建 Cloudflare Pages 项目（Direct Upload）、API Token，找到 Account ID（`OWNER_CHECKLIST.md` D1 到 D3）。
-2. 站长在 GitHub 新建 `production` 环境，录入 Cloudflare 的两个 Secret 和一个 Variable（E3 到 E5 中 Cloudflare 的部分）。
-3. 站长手动触发 `Deploy (production)`，`target` 选 `cloudflare`，做首次发布演练，然后验证 `*.pages.dev` 地址。
-4. 站长审核内容和 wordmark（`docs/CONTENT_REVIEW.md`）。
-5. 域名、腾讯云和 EdgeOne 之后再做。
+1. 站长新建 Cloudflare Pages 项目（Direct Upload），见 `OWNER_CHECKLIST.md` D1。
+2. 站长在项目里绑定 `www.invarlab.org`（G1、G2），Claude 验证 HTTPS 和内容。
+3. 站长创建 API Token、找到 Account ID（D2、D3），在 GitHub 新建 `production` 环境并录入 Cloudflare 的两个 Secret 和一个 Variable（E3 到 E5 中 Cloudflare 的部分）。
+4. 站长手动触发 `Deploy (production)`，`target` 选 `cloudflare`，做首次经工作流的发布。
+5. 配置根域到 `www` 的跳转。
+6. 站长审核内容和 wordmark（`docs/CONTENT_REVIEW.md`）。
+7. 腾讯云和 EdgeOne 之后再做。

@@ -11,8 +11,8 @@ GitHub (invar-lab-site, main)
   └─ GitHub Actions「Deploy (production)」
        build 任务：检出 → Hugo 构建一次 → 全部 QA → 产物 release-<sha>
        deploy 任务：下载同一产物 → 校验哈希 → 上传两家平台 → 校验线上
-            ├─ Cloudflare Pages（Direct Upload）  → www.invarlab.com
-            └─ EdgeOne Pages（Direct Upload）     → cn.invarlab.com
+            ├─ Cloudflare Pages（Direct Upload）  → www.invarlab.org
+            └─ EdgeOne Pages（Direct Upload）     → cn.invarlab.org
 ```
 
 两家平台拿到的是同一次构建的同一份 `public/`。对访客可见的内容完全一致。`_headers` 和 `edgeone.json` 是纯托管配置，分别由两家平台读取。
@@ -62,8 +62,8 @@ Cloudflare 官方文档现在对新项目也推荐 Workers Static Assets。如�
 | `EDGEONE_API_TOKEN` | Secret | EdgeOne Pages API Token |
 | `CLOUDFLARE_PROJECT` | Variable | Cloudflare Pages 项目名 |
 | `EDGEONE_PROJECT` | Variable | EdgeOne Pages 项目名 |
-| `PRIMARY_HOST` | Variable | `www.invarlab.com`，绑定域名并通过 HTTPS 验证后再填 |
-| `CN_HOST` | Variable | `cn.invarlab.com`，同上 |
+| `PRIMARY_HOST` | Variable | `www.invarlab.org`，绑定域名并通过 HTTPS 验证后再填 |
+| `CN_HOST` | Variable | `cn.invarlab.org`，同上 |
 
 密钥只在这里录入。不要发给 Claude，不要写进任何文件、聊天或截图。
 
